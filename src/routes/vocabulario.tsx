@@ -1,0 +1,62 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { Shell, PageHead } from "@/components/Shell";
+import { VOCAB } from "@/content/curriculum";
+import { useProgress } from "@/lib/progress";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/vocabulario")({
+  head: () => ({
+    meta: [
+      { title: "Vocabulaire — Vocabulário francês A1 · Français+" },
+      { name: "description", content: "Vocabulário francês por temas com tradução, pronúncia e exemplos do contexto moçambicano." },
+      { property: "og:title", content: "Vocabulaire — palavras francesas com contexto" },
+      { property: "og:description", content: "Família, escola, universidade, cidade e mais." },
+    ],
+  }),
+  component: Vocab,
+});
+
+function Vocab() {
+  const cats = useMemo(() => ["Todas", ...new Set(VOCAB.map((v) => v.cat))], []);
+  const [cat, setCat] = useState("Todas");
+  const [q, setQ] = useState("");
+  const { p, toggleWord } = useProgress();
+  const list = VOCAB.filter((v) => (cat === "Todas" || v.cat === cat) && (v.fr + v.pt).toLowerCase().includes(q.toLowerCase()));
+
+  const speak = (t: string) => { const u = new SpeechSynthesisUtterance(t); u.lang = "fr-FR"; speechSynthesis.speak(u); };
+
+  return (
+    <Shell>
+      <PageHead eyebrow="Vocabulaire" title="Palavras que vais mesmo usar.">
+        Guarda palavras no teu caderno ({p.savedWords.length} guardadas).
+      </PageHead>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pesquisar em francês ou português…" aria-label="Pesquisar vocabulário"
+        className="w-full rounded-full bg-card px-5 py-3 text-sm ring-1 ring-line outline-none focus:ring-moss sm:max-w-md" />
+      <div className="mt-4 flex flex-wrap gap-2">
+        {cats.map((c) => (
+          <button key={c} onClick={() => setCat(c)} className={cn("rounded-full px-3 py-1.5 text-sm ring-1 ring-line", cat === c ? "bg-moss text-primary-foreground ring-moss" : "bg-card hover:bg-secondary")}>{c}</button>
+        ))}
+      </div>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((v) => {
+          const saved = p.savedWords.includes(v.fr);
+          return (
+            <div key={v.fr} className="surface p-5">
+              <div className="flex items-start justify-between gap-2">
+                <div><div className="font-display text-lg font-semibold">{v.fr}</div><div className="text-sm text-ink/60">{v.pt}</div></div>
+                <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] text-ink/60">A1 · {v.cat}</span>
+              </div>
+              <p className="mt-3 text-sm italic text-ink/70">« {v.example} »</p>
+              <div className="mt-4 flex gap-2">
+                <button onClick={() => speak(v.fr)} className="rounded-full px-3 py-1 text-xs text-moss ring-1 ring-moss/20 hover:bg-moss/10">▶ Ouvir</button>
+                <button onClick={() => toggleWord(v.fr)} aria-pressed={saved} className={cn("rounded-full px-3 py-1 text-xs ring-1", saved ? "bg-terracotta/10 text-terracotta ring-terracotta/30" : "ring-line hover:bg-secondary")}>{saved ? "✓ No caderno" : "+ Guardar"}</button>
+              </div>
+            </div>
+          );
+        })}
+        {!list.length && <p className="text-ink/60">Nenhuma palavra encontrada.</p>}
+      </div>
+    </Shell>
+  );
+}
