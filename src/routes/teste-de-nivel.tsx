@@ -26,7 +26,7 @@ function LevelTest() {
   const done = answers.length === LEVEL_TEST.length;
 
   const answer = (k: number) => {
-    const next = [...answers, k === LEVEL_TEST[i].answer];
+    const next = [...answers, k === LEVEL_TEST[i]!.answer];
     setAnswers(next);
     if (i + 1 < LEVEL_TEST.length) setI(i + 1);
     else setLevel(estimate(next));
@@ -70,7 +70,7 @@ function LevelTest() {
     );
   }
 
-  const q = LEVEL_TEST[i];
+  const q = LEVEL_TEST[i]!;
   return (
     <Shell>
       <PageHead eyebrow="Teste de nível" title="Quel est ton niveau de français ?">

@@ -36,7 +36,7 @@ function Learn() {
         <div className="flex items-end justify-between">
           <div>
             <h2 className="font-display text-2xl font-semibold">A1 — Débutant</h2>
-            <p className="mt-1 text-sm text-ink/60">{LEVELS[0].description}</p>
+            <p className="mt-1 text-sm text-ink/60">{LEVELS[0]!.description}</p>
           </div>
           <span className="text-sm text-ink/60">{done}/{A1_LESSONS.length} aulas</span>
         </div>

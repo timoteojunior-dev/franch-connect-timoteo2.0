@@ -11,7 +11,7 @@ export function Quiz({ items, onAnswer, onDone }: {
   const [pick, setPick] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
-  const q = items[i];
+  const q = items[i]!;
 
   if (done) {
     return (

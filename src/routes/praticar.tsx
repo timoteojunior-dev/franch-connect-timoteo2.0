@@ -18,7 +18,7 @@ export const Route = createFileRoute("/praticar")({
 });
 
 function Practice() {
-  const r = READINGS[0];
+  const r = READINGS[0]!;
   const [open, setOpen] = useState(false);
   const { recordAnswer, addXp } = useProgress();
   return (

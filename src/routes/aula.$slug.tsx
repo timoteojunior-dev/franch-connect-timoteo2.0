@@ -33,7 +33,7 @@ function speak(t: string) {
 function LessonPage() {
   const { slug } = Route.useLoaderData();
   const idx = A1_LESSONS.findIndex((l) => l.slug === slug);
-  const l = A1_LESSONS[idx];
+  const l = A1_LESSONS[idx]!;
   const next = A1_LESSONS[idx + 1];
   const { recordAnswer, completeLesson } = useProgress();
   const [finished, setFinished] = useState(false);
