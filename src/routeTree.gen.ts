@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AprenderRouteImport } from './routes/aprender'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ExamesRouteImport } from './routes/exames'
 import { Route as GramaticaRouteImport } from './routes/gramatica'
 import { Route as PainelRouteImport } from './routes/painel'
@@ -28,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const AprenderRoute = AprenderRouteImport.update({
   id: '/aprender',
   path: '/aprender',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamesRoute = ExamesRouteImport.update({
@@ -74,6 +80,7 @@ const AulaSlugRoute = AulaSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aprender': typeof AprenderRoute
+  '/auth': typeof AuthRoute
   '/exames': typeof ExamesRoute
   '/gramatica': typeof GramaticaRoute
   '/painel': typeof PainelRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aprender': typeof AprenderRoute
+  '/auth': typeof AuthRoute
   '/exames': typeof ExamesRoute
   '/gramatica': typeof GramaticaRoute
   '/painel': typeof PainelRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aprender': typeof AprenderRoute
+  '/auth': typeof AuthRoute
   '/exames': typeof ExamesRoute
   '/gramatica': typeof GramaticaRoute
   '/painel': typeof PainelRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/aprender'
+    | '/auth'
     | '/exames'
     | '/gramatica'
     | '/painel'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/aprender'
+    | '/auth'
     | '/exames'
     | '/gramatica'
     | '/painel'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/aprender'
+    | '/auth'
     | '/exames'
     | '/gramatica'
     | '/painel'
@@ -150,6 +162,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AprenderRoute: typeof AprenderRoute
+  AuthRoute: typeof AuthRoute
   ExamesRoute: typeof ExamesRoute
   GramaticaRoute: typeof GramaticaRoute
   PainelRoute: typeof PainelRoute
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/aprender'
       fullPath: '/aprender'
       preLoaderRoute: typeof AprenderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exames': {
@@ -238,6 +258,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AprenderRoute: AprenderRoute,
+  AuthRoute: AuthRoute,
   ExamesRoute: ExamesRoute,
   GramaticaRoute: GramaticaRoute,
   PainelRoute: PainelRoute,

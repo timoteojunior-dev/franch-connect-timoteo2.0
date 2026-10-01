@@ -1,5 +1,20 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useUser } from "@/lib/auth";
+import { clearLocalProgress } from "@/lib/progress";
+
+function AccountButton() {
+  const { user, ready } = useUser();
+  const nav = useNavigate();
+  if (!ready) return null;
+  if (!user) return <Link to="/auth" className="text-ink/70 hover:text-ink">Entrar</Link>;
+  return (
+    <button className="text-ink/70 hover:text-ink" onClick={async () => {
+      await supabase.auth.signOut(); clearLocalProgress(); nav({ to: "/auth", replace: true });
+    }}>Sair</button>
+  );
+}
 
 const nav = [
   { to: "/aprender", label: "Percurso" },

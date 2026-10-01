@@ -24,7 +24,7 @@ const MISSION = [
 ] as const;
 
 function Dashboard() {
-  const { p, ready, toggleMission } = useProgress();
+  const { p, ready, synced, toggleMission } = useProgress();
   const doneA1 = A1_LESSONS.filter((l) => p.completedLessons.includes(l.slug)).length;
   const pctA1 = Math.round((doneA1 / A1_LESSONS.length) * 100);
   const nextLesson = A1_LESSONS.find((l) => !p.completedLessons.includes(l.slug));
@@ -39,7 +39,7 @@ function Dashboard() {
         <div className="mb-8">
           <div className="eyebrow">A tua mesa de estudo</div>
           <h1 className="mt-2 font-display text-3xl font-semibold">Bonjour ! 👋</h1>
-          <p className="mt-2 text-sm text-ink/60">O teu progresso fica guardado neste dispositivo.</p>
+          <p className="mt-2 text-sm text-ink/60">{synced ? "✓ O teu progresso está guardado online." : <>O teu progresso fica só neste dispositivo. <Link to="/auth" className="text-moss underline">Entra ou cria conta</Link> para o guardar online.</>}</p>
         </div>
         <div className="grid gap-4 lg:grid-cols-[1fr_1.5fr] lg:gap-5">
           <aside className="surface p-6">
