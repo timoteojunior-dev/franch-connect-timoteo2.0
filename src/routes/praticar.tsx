@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Shell, PageHead, Soon } from "@/components/Shell";
 import { Quiz } from "@/components/Quiz";
+import { Listening } from "@/components/Listening";
 import { READINGS } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
 
@@ -37,9 +38,12 @@ function Practice() {
           {!open && <div className="surface p-6 text-sm text-ink/60">Lê o texto com calma. Depois responde a {r.questions.length} perguntas.</div>}
         </div>
       </section>
+      <section className="mt-10">
+        <h2 className="mb-3 font-display text-2xl font-semibold">🎧 Compréhension orale</h2>
+        <Listening onAnswer={recordAnswer} onDone={() => addXp(20)} />
+      </section>
       <section className="mt-10 grid gap-3 sm:grid-cols-2">
         <Link to="/aprender" className="surface p-5 hover:bg-card"><div className="font-medium">✎ Exercícios de gramática</div><div className="text-sm text-ink/55">Dentro de cada aula do percurso</div></Link>
-        <Soon title="🎧 Compréhension orale" phase="Fase 1b" />
         <Soon title="🗣️ Parlons français !" phase="Fase 3" />
         <Soon title="✍️ Atelier d'écriture" phase="Fase 3" />
       </section>

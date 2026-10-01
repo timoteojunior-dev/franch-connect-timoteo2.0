@@ -6,6 +6,7 @@ const nav = [
   { to: "/gramatica", label: "Gramática" },
   { to: "/vocabulario", label: "Vocabulário" },
   { to: "/exames", label: "Exames" },
+  { to: "/pesquisa", label: "Pesquisar" },
 ] as const;
 
 const bottom = [

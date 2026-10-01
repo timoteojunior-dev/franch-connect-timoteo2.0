@@ -8,7 +8,8 @@
 - [x] Gramática, Vocabulário, Leitura
 - [x] Painel com missão do dia, XP, sequência (guardado no dispositivo)
 - [ ] Contas (registo/login) e progresso na nuvem — aguarda confirmação do utilizador
-- [ ] Listening básico, pesquisa global, perfil completo
+- [x] Listening básico, pesquisa global
+- [ ] Perfil completo — depende das contas
 
 ## Fases 2–4
 - Exames nacionais/admissão, simulados, biblioteca, A2/B1, Professeur IA, speaking, DELF/DALF
