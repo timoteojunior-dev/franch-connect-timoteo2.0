@@ -1,5 +1,20 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useUser } from "@/lib/auth";
+import { clearLocalProgress } from "@/lib/progress";
+
+function AccountButton() {
+  const { user, ready } = useUser();
+  const nav = useNavigate();
+  if (!ready) return null;
+  if (!user) return <Link to="/auth" className="text-ink/70 hover:text-ink">Entrar</Link>;
+  return (
+    <button className="text-ink/70 hover:text-ink" onClick={async () => {
+      await supabase.auth.signOut(); clearLocalProgress(); nav({ to: "/auth", replace: true });
+    }}>Sair</button>
+  );
+}
 
 const nav = [
   { to: "/aprender", label: "Percurso" },
@@ -31,6 +46,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <Link key={n.to} to={n.to} className="text-ink/70 transition-colors hover:text-ink" activeProps={{ className: "text-ink" }}>{n.label}</Link>
             ))}
             <Link to="/painel" className="rounded-full bg-moss px-4 py-2 text-sm font-medium text-primary-foreground">O meu painel</Link>
+            <AccountButton />
           </nav>
         </header>
         <main>{children}</main>

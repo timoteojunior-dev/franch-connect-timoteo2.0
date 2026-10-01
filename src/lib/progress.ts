@@ -1,8 +1,9 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import type { LevelId } from "@/content/curriculum";
+import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
 
-// Local progress store (device only). Designed to be swapped for a
-// server-backed store once accounts are enabled.
+// Progress lives in localStorage; when signed in it is synced to the cloud.
 export type Progress = {
   level: LevelId | null;
   xp: number;
@@ -23,25 +24,63 @@ const empty: Progress = {
   missionDate: today(), streak: 0, lastStudy: "", answered: 0, correct: 0,
 };
 
+function normalize(raw: Partial<Progress>): Progress {
+  const p = { ...empty, ...raw } as Progress;
+  if (p.missionDate !== today()) { p.mission = {}; p.missionDate = today(); }
+  return p;
+}
 function read(): Progress {
-  try {
-    const p = { ...empty, ...JSON.parse(localStorage.getItem(KEY) || "{}") } as Progress;
-    if (p.missionDate !== today()) { p.mission = {}; p.missionDate = today(); }
-    return p;
-  } catch { return empty; }
+  try { return normalize(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { return { ...empty }; }
+}
+function merge(a: Progress, b: Progress): Progress {
+  const uniq = (x: string[], y: string[]) => Array.from(new Set([...x, ...y]));
+  return {
+    level: b.level ?? a.level,
+    xp: Math.max(a.xp, b.xp),
+    completedLessons: uniq(a.completedLessons, b.completedLessons),
+    savedWords: uniq(a.savedWords, b.savedWords),
+    mission: { ...a.mission, ...b.mission },
+    missionDate: today(),
+    streak: Math.max(a.streak, b.streak),
+    lastStudy: a.lastStudy > b.lastStudy ? a.lastStudy : b.lastStudy,
+    answered: Math.max(a.answered, b.answered),
+    correct: Math.max(a.correct, b.correct),
+  };
+}
+
+async function pushCloud(userId: string, p: Progress) {
+  await supabase.from("user_progress").upsert({ user_id: userId, data: p as unknown as Json, updated_at: new Date().toISOString() });
 }
 
 export function useProgress() {
   const [p, setP] = useState<Progress>(empty);
   const [ready, setReady] = useState(false);
-  useEffect(() => { setP(read()); setReady(true); }, []);
+  const [synced, setSynced] = useState(false);
+  const userRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    setP(read()); setReady(true);
+    const sync = async (uid: string | null) => {
+      userRef.current = uid;
+      if (!uid) { setSynced(false); return; }
+      const { data } = await supabase.from("user_progress").select("data").eq("user_id", uid).maybeSingle();
+      const merged = merge(read(), normalize((data?.data as Partial<Progress>) ?? {}));
+      localStorage.setItem(KEY, JSON.stringify(merged));
+      setP(merged); setSynced(true);
+      await pushCloud(uid, merged);
+    };
+    supabase.auth.getSession().then(({ data }) => sync(data.session?.user.id ?? null));
+    const { data: sub } = supabase.auth.onAuthStateChange((e, s) => {
+      if (e === "SIGNED_IN" || e === "SIGNED_OUT") sync(s?.user.id ?? null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
 
   const update = useCallback((fn: (p: Progress) => Progress) => {
-    setP(() => {
-      const next = fn(read());
-      localStorage.setItem(KEY, JSON.stringify(next));
-      return next;
-    });
+    const next = fn(read());
+    localStorage.setItem(KEY, JSON.stringify(next));
+    setP(next);
+    if (userRef.current) void pushCloud(userRef.current, next);
   }, []);
 
   const touch = (x: Progress): Progress => {
@@ -52,7 +91,7 @@ export function useProgress() {
   };
 
   return {
-    p, ready,
+    p, ready, synced,
     setLevel: (level: LevelId) => update((x) => ({ ...x, level })),
     addXp: (n: number) => update((x) => touch({ ...x, xp: x.xp + n })),
     recordAnswer: (ok: boolean) => update((x) => ({ ...x, answered: x.answered + 1, correct: x.correct + (ok ? 1 : 0) })),
@@ -62,3 +101,5 @@ export function useProgress() {
     reset: () => update(() => ({ ...empty })),
   };
 }
+
+export function clearLocalProgress() { localStorage.removeItem(KEY); }
