@@ -14,6 +14,7 @@ import { Route as AprenderRouteImport } from './routes/aprender'
 import { Route as ExamesRouteImport } from './routes/exames'
 import { Route as GramaticaRouteImport } from './routes/gramatica'
 import { Route as PainelRouteImport } from './routes/painel'
+import { Route as PesquisaRouteImport } from './routes/pesquisa'
 import { Route as PraticarRouteImport } from './routes/praticar'
 import { Route as TesteDeNivelRouteImport } from './routes/teste-de-nivel'
 import { Route as VocabularioRouteImport } from './routes/vocabulario'
@@ -44,6 +45,11 @@ const PainelRoute = PainelRouteImport.update({
   path: '/painel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PesquisaRoute = PesquisaRouteImport.update({
+  id: '/pesquisa',
+  path: '/pesquisa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PraticarRoute = PraticarRouteImport.update({
   id: '/praticar',
   path: '/praticar',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/exames': typeof ExamesRoute
   '/gramatica': typeof GramaticaRoute
   '/painel': typeof PainelRoute
+  '/pesquisa': typeof PesquisaRoute
   '/praticar': typeof PraticarRoute
   '/teste-de-nivel': typeof TesteDeNivelRoute
   '/vocabulario': typeof VocabularioRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/exames': typeof ExamesRoute
   '/gramatica': typeof GramaticaRoute
   '/painel': typeof PainelRoute
+  '/pesquisa': typeof PesquisaRoute
   '/praticar': typeof PraticarRoute
   '/teste-de-nivel': typeof TesteDeNivelRoute
   '/vocabulario': typeof VocabularioRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/exames': typeof ExamesRoute
   '/gramatica': typeof GramaticaRoute
   '/painel': typeof PainelRoute
+  '/pesquisa': typeof PesquisaRoute
   '/praticar': typeof PraticarRoute
   '/teste-de-nivel': typeof TesteDeNivelRoute
   '/vocabulario': typeof VocabularioRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/exames'
     | '/gramatica'
     | '/painel'
+    | '/pesquisa'
     | '/praticar'
     | '/teste-de-nivel'
     | '/vocabulario'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/exames'
     | '/gramatica'
     | '/painel'
+    | '/pesquisa'
     | '/praticar'
     | '/teste-de-nivel'
     | '/vocabulario'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/exames'
     | '/gramatica'
     | '/painel'
+    | '/pesquisa'
     | '/praticar'
     | '/teste-de-nivel'
     | '/vocabulario'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   ExamesRoute: typeof ExamesRoute
   GramaticaRoute: typeof GramaticaRoute
   PainelRoute: typeof PainelRoute
+  PesquisaRoute: typeof PesquisaRoute
   PraticarRoute: typeof PraticarRoute
   TesteDeNivelRoute: typeof TesteDeNivelRoute
   VocabularioRoute: typeof VocabularioRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PainelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pesquisa': {
+      id: '/pesquisa'
+      path: '/pesquisa'
+      fullPath: '/pesquisa'
+      preLoaderRoute: typeof PesquisaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/praticar': {
       id: '/praticar'
       path: '/praticar'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExamesRoute: ExamesRoute,
   GramaticaRoute: GramaticaRoute,
   PainelRoute: PainelRoute,
+  PesquisaRoute: PesquisaRoute,
   PraticarRoute: PraticarRoute,
   TesteDeNivelRoute: TesteDeNivelRoute,
   VocabularioRoute: VocabularioRoute,
