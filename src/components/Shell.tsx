@@ -31,6 +31,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <Link key={n.to} to={n.to} className="text-ink/70 transition-colors hover:text-ink" activeProps={{ className: "text-ink" }}>{n.label}</Link>
             ))}
             <Link to="/painel" className="rounded-full bg-moss px-4 py-2 text-sm font-medium text-primary-foreground">O meu painel</Link>
+            <AccountButton />
           </nav>
         </header>
         <main>{children}</main>
