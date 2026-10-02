@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Shell, PageHead } from "@/components/Shell";
 import { A1_LESSONS, GRAMMAR_TOPICS, VOCAB } from "@/content/curriculum";
 
-export const Route = createFileRoute("/pesquisa")({
+export const Route = createFileRoute("/_authenticated/pesquisa")({
   head: () => ({
     meta: [
       { title: "Pesquisar — Aulas, gramática e vocabulário · Français+" },

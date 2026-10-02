@@ -3,7 +3,7 @@ import { Shell, PageHead } from "@/components/Shell";
 import { A1_LESSONS, LEVELS } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
 
-export const Route = createFileRoute("/aprender")({
+export const Route = createFileRoute("/_authenticated/aprender")({
   head: () => ({
     meta: [
       { title: "Percurso A1 → C2 — Français+ Moçambique" },

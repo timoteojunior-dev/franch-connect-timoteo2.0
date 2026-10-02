@@ -6,7 +6,7 @@ import { Listening } from "@/components/Listening";
 import { READINGS } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
 
-export const Route = createFileRoute("/praticar")({
+export const Route = createFileRoute("/_authenticated/praticar")({
   head: () => ({
     meta: [
       { title: "Praticar francês — Leitura e exercícios · Français+" },
