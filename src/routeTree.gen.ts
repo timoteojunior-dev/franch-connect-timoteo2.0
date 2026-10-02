@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedAprenderRouteImport } from './routes/_authenticated/aprender'
@@ -21,65 +22,70 @@ import { Route as AuthenticatedTesteDeNivelRouteImport } from './routes/_authent
 import { Route as AuthenticatedVocabularioRouteImport } from './routes/_authenticated/vocabulario'
 import { Route as AuthenticatedAulaSlugRouteImport } from './routes/_authenticated/aula.$slug'
 
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
-  id: '/_authenticated/',
+  id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAprenderRoute = AuthenticatedAprenderRouteImport.update({
-  id: '/_authenticated/aprender',
+  id: '/aprender',
   path: '/aprender',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedExamesRoute = AuthenticatedExamesRouteImport.update({
-  id: '/_authenticated/exames',
+  id: '/exames',
   path: '/exames',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedGramaticaRoute = AuthenticatedGramaticaRouteImport.update({
-  id: '/_authenticated/gramatica',
+  id: '/gramatica',
   path: '/gramatica',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
-  id: '/_authenticated/painel',
+  id: '/painel',
   path: '/painel',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedPesquisaRoute = AuthenticatedPesquisaRouteImport.update({
-  id: '/_authenticated/pesquisa',
+  id: '/pesquisa',
   path: '/pesquisa',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedPraticarRoute = AuthenticatedPraticarRouteImport.update({
-  id: '/_authenticated/praticar',
+  id: '/praticar',
   path: '/praticar',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedTesteDeNivelRoute =
   AuthenticatedTesteDeNivelRouteImport.update({
-    id: '/_authenticated/teste-de-nivel',
+    id: '/teste-de-nivel',
     path: '/teste-de-nivel',
-    getParentRoute: () => rootRouteImport,
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedVocabularioRoute =
   AuthenticatedVocabularioRouteImport.update({
-    id: '/_authenticated/vocabulario',
+    id: '/vocabulario',
     path: '/vocabulario',
-    getParentRoute: () => rootRouteImport,
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedAulaSlugRoute = AuthenticatedAulaSlugRouteImport.update({
-  id: '/_authenticated/aula/$slug',
+  id: '/aula/$slug',
   path: '/aula/$slug',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof AuthenticatedIndexRoute
   '/auth': typeof AuthRoute
   '/aprender': typeof AuthenticatedAprenderRoute
   '/exames': typeof AuthenticatedExamesRoute
@@ -89,7 +95,6 @@ export interface FileRoutesByFullPath {
   '/praticar': typeof AuthenticatedPraticarRoute
   '/teste-de-nivel': typeof AuthenticatedTesteDeNivelRoute
   '/vocabulario': typeof AuthenticatedVocabularioRoute
-  '/': typeof AuthenticatedIndexRoute
   '/aula/$slug': typeof AuthenticatedAulaSlugRoute
 }
 export interface FileRoutesByTo {
@@ -107,6 +112,7 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/aprender': typeof AuthenticatedAprenderRoute
   '/_authenticated/exames': typeof AuthenticatedExamesRoute
@@ -122,6 +128,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | '/auth'
     | '/aprender'
     | '/exames'
@@ -131,7 +138,6 @@ export interface FileRouteTypes {
     | '/praticar'
     | '/teste-de-nivel'
     | '/vocabulario'
-    | '/'
     | '/aula/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -148,6 +154,7 @@ export interface FileRouteTypes {
     | '/aula/$slug'
   id:
     | '__root__'
+    | '/_authenticated'
     | '/auth'
     | '/_authenticated/aprender'
     | '/_authenticated/exames'
@@ -162,21 +169,19 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
-  AuthenticatedAprenderRoute: typeof AuthenticatedAprenderRoute
-  AuthenticatedExamesRoute: typeof AuthenticatedExamesRoute
-  AuthenticatedGramaticaRoute: typeof AuthenticatedGramaticaRoute
-  AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
-  AuthenticatedPesquisaRoute: typeof AuthenticatedPesquisaRoute
-  AuthenticatedPraticarRoute: typeof AuthenticatedPraticarRoute
-  AuthenticatedTesteDeNivelRoute: typeof AuthenticatedTesteDeNivelRoute
-  AuthenticatedVocabularioRoute: typeof AuthenticatedVocabularioRoute
-  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
-  AuthenticatedAulaSlugRoute: typeof AuthenticatedAulaSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -189,76 +194,88 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/aprender': {
       id: '/_authenticated/aprender'
       path: '/aprender'
       fullPath: '/aprender'
       preLoaderRoute: typeof AuthenticatedAprenderRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/exames': {
       id: '/_authenticated/exames'
       path: '/exames'
       fullPath: '/exames'
       preLoaderRoute: typeof AuthenticatedExamesRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/gramatica': {
       id: '/_authenticated/gramatica'
       path: '/gramatica'
       fullPath: '/gramatica'
       preLoaderRoute: typeof AuthenticatedGramaticaRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/painel': {
       id: '/_authenticated/painel'
       path: '/painel'
       fullPath: '/painel'
       preLoaderRoute: typeof AuthenticatedPainelRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/pesquisa': {
       id: '/_authenticated/pesquisa'
       path: '/pesquisa'
       fullPath: '/pesquisa'
       preLoaderRoute: typeof AuthenticatedPesquisaRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/praticar': {
       id: '/_authenticated/praticar'
       path: '/praticar'
       fullPath: '/praticar'
       preLoaderRoute: typeof AuthenticatedPraticarRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/teste-de-nivel': {
       id: '/_authenticated/teste-de-nivel'
       path: '/teste-de-nivel'
       fullPath: '/teste-de-nivel'
       preLoaderRoute: typeof AuthenticatedTesteDeNivelRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/vocabulario': {
       id: '/_authenticated/vocabulario'
       path: '/vocabulario'
       fullPath: '/vocabulario'
       preLoaderRoute: typeof AuthenticatedVocabularioRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/aula/$slug': {
       id: '/_authenticated/aula/$slug'
       path: '/aula/$slug'
       fullPath: '/aula/$slug'
       preLoaderRoute: typeof AuthenticatedAulaSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
-  AuthRoute: AuthRoute,
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAprenderRoute: typeof AuthenticatedAprenderRoute
+  AuthenticatedExamesRoute: typeof AuthenticatedExamesRoute
+  AuthenticatedGramaticaRoute: typeof AuthenticatedGramaticaRoute
+  AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
+  AuthenticatedPesquisaRoute: typeof AuthenticatedPesquisaRoute
+  AuthenticatedPraticarRoute: typeof AuthenticatedPraticarRoute
+  AuthenticatedTesteDeNivelRoute: typeof AuthenticatedTesteDeNivelRoute
+  AuthenticatedVocabularioRoute: typeof AuthenticatedVocabularioRoute
+  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedAulaSlugRoute: typeof AuthenticatedAulaSlugRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAprenderRoute: AuthenticatedAprenderRoute,
   AuthenticatedExamesRoute: AuthenticatedExamesRoute,
   AuthenticatedGramaticaRoute: AuthenticatedGramaticaRoute,
@@ -269,6 +286,14 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedVocabularioRoute: AuthenticatedVocabularioRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedAulaSlugRoute: AuthenticatedAulaSlugRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
