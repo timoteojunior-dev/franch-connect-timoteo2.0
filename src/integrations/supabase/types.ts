@@ -16,16 +16,19 @@ export type Database = {
     Tables: {
       profiles: {
         Row: {
+          academic_level: string | null
           created_at: string
           display_name: string | null
           id: string
         }
         Insert: {
+          academic_level?: string | null
           created_at?: string
           display_name?: string | null
           id: string
         }
         Update: {
+          academic_level?: string | null
           created_at?: string
           display_name?: string | null
           id?: string

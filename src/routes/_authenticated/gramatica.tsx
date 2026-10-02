@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell, PageHead } from "@/components/Shell";
 import { GRAMMAR_TOPICS, LEVELS } from "@/content/curriculum";
 
-export const Route = createFileRoute("/gramatica")({
+export const Route = createFileRoute("/_authenticated/gramatica")({
   head: () => ({
     meta: [
       { title: "Grammaire — Gramática francesa por nível · Français+" },

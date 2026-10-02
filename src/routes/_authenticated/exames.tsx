@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Shell, PageHead, Soon } from "@/components/Shell";
 
-export const Route = createFileRoute("/exames")({
+export const Route = createFileRoute("/_authenticated/exames")({
   head: () => ({
     meta: [
       { title: "Exames & Admissão — Français+ Moçambique" },

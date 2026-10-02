@@ -5,7 +5,7 @@ import { VOCAB } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/vocabulario")({
+export const Route = createFileRoute("/_authenticated/vocabulario")({
   head: () => ({
     meta: [
       { title: "Vocabulaire — Vocabulário francês A1 · Français+" },

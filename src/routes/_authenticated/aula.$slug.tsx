@@ -6,7 +6,7 @@ import { Quiz } from "@/components/Quiz";
 import { A1_LESSONS } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
 
-export const Route = createFileRoute("/aula/$slug")({
+export const Route = createFileRoute("/_authenticated/aula/$slug")({
   loader: ({ params }) => {
     const lesson = A1_LESSONS.find((l) => l.slug === params.slug);
     if (!lesson) throw notFound();

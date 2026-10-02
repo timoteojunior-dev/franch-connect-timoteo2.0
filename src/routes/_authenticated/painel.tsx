@@ -3,7 +3,7 @@ import { Shell } from "@/components/Shell";
 import { A1_LESSONS, LEVELS } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
 
-export const Route = createFileRoute("/painel")({
+export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
     meta: [
       { title: "O meu painel — Français+ Moçambique" },

@@ -5,7 +5,7 @@ import { LEVEL_TEST, type LevelId } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/teste-de-nivel")({
+export const Route = createFileRoute("/_authenticated/teste-de-nivel")({
   head: () => ({
     meta: [
       { title: "Teste de nível de francês — Français+ Moçambique" },
