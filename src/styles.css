@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "DM Sans", system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-display: "Outfit", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -36,54 +36,63 @@
   --color-ink: var(--foreground);
   --color-moss: var(--primary);
   --color-terracotta: var(--terracotta);
+  --color-sun: var(--sun);
+  --color-leaf: var(--leaf);
+  --color-violet: var(--violet);
   --color-success: var(--primary);
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.959 0.011 85);
-  --foreground: oklch(0.27 0.02 160);
-  --card: oklch(0.982 0.006 90);
-  --card-foreground: oklch(0.27 0.02 160);
-  --popover: oklch(0.982 0.006 90);
-  --popover-foreground: oklch(0.27 0.02 160);
-  --primary: oklch(0.47 0.075 162);
-  --primary-foreground: oklch(0.982 0.006 90);
-  --secondary: oklch(0.925 0.015 85);
-  --secondary-foreground: oklch(0.27 0.02 160);
-  --muted: oklch(0.925 0.015 85);
-  --muted-foreground: oklch(0.47 0.02 160);
-  --accent: oklch(0.925 0.015 85);
-  --accent-foreground: oklch(0.27 0.02 160);
-  --terracotta: oklch(0.56 0.13 45);
+  --radius: 0.5rem;
+  --background: oklch(0.975 0.006 255);
+  --foreground: oklch(0.22 0.035 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.035 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.035 260);
+  --primary: oklch(0.39 0.2 264);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.94 0.025 255);
+  --secondary-foreground: oklch(0.3 0.11 264);
+  --muted: oklch(0.95 0.012 255);
+  --muted-foreground: oklch(0.5 0.025 260);
+  --accent: oklch(0.92 0.045 255);
+  --accent-foreground: oklch(0.3 0.11 264);
+  --terracotta: oklch(0.58 0.22 25);
+  --sun: oklch(0.84 0.17 90);
+  --leaf: oklch(0.57 0.16 150);
+  --violet: oklch(0.54 0.2 310);
   --destructive: oklch(0.56 0.18 28);
   --destructive-foreground: oklch(0.982 0.006 90);
-  --border: oklch(0.91 0.017 85);
-  --input: oklch(0.91 0.017 85);
-  --ring: oklch(0.47 0.075 162);
+  --border: oklch(0.89 0.018 255);
+  --input: oklch(0.89 0.018 255);
+  --ring: oklch(0.39 0.2 264);
 }
 
 .dark {
-  --background: oklch(0.2 0.012 160);
-  --foreground: oklch(0.94 0.01 85);
-  --card: oklch(0.24 0.014 160);
-  --card-foreground: oklch(0.94 0.01 85);
-  --popover: oklch(0.24 0.014 160);
-  --popover-foreground: oklch(0.94 0.01 85);
-  --primary: oklch(0.68 0.09 162);
-  --primary-foreground: oklch(0.18 0.02 160);
-  --secondary: oklch(0.29 0.014 160);
-  --secondary-foreground: oklch(0.94 0.01 85);
-  --muted: oklch(0.29 0.014 160);
-  --muted-foreground: oklch(0.72 0.015 85);
-  --accent: oklch(0.29 0.014 160);
-  --accent-foreground: oklch(0.94 0.01 85);
-  --terracotta: oklch(0.7 0.12 45);
+  --background: oklch(0.17 0.035 262);
+  --foreground: oklch(0.94 0.012 255);
+  --card: oklch(0.215 0.04 262);
+  --card-foreground: oklch(0.94 0.012 255);
+  --popover: oklch(0.215 0.04 262);
+  --popover-foreground: oklch(0.94 0.012 255);
+  --primary: oklch(0.67 0.17 255);
+  --primary-foreground: oklch(0.14 0.04 262);
+  --secondary: oklch(0.27 0.045 262);
+  --secondary-foreground: oklch(0.94 0.012 255);
+  --muted: oklch(0.25 0.035 262);
+  --muted-foreground: oklch(0.72 0.025 255);
+  --accent: oklch(0.3 0.06 262);
+  --accent-foreground: oklch(0.96 0.01 255);
+  --terracotta: oklch(0.7 0.18 25);
+  --sun: oklch(0.84 0.17 90);
+  --leaf: oklch(0.7 0.16 150);
+  --violet: oklch(0.72 0.16 310);
   --destructive: oklch(0.65 0.18 28);
   --destructive-foreground: oklch(0.18 0.02 160);
-  --border: oklch(0.33 0.014 160);
-  --input: oklch(0.33 0.014 160);
-  --ring: oklch(0.68 0.09 162);
+  --border: oklch(0.32 0.04 262);
+  --input: oklch(0.32 0.04 262);
+  --ring: oklch(0.67 0.17 255);
 }
 
 @layer base {
@@ -93,21 +102,23 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    letter-spacing: 0;
+    transition: background-color .2s ease, color .2s ease;
   }
   :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
 }
 
 @utility surface {
-  background-color: color-mix(in oklab, var(--card) 70%, transparent);
-  backdrop-filter: blur(12px);
-  border-radius: var(--radius-xl);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+  background-color: var(--card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 32px -24px color-mix(in oklab, var(--foreground) 32%, transparent);
 }
 
 @utility btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   background: var(--primary); color: var(--primary-foreground);
-  padding: .75rem 1.25rem; border-radius: 9999px; font-size: .875rem; font-weight: 500;
+  padding: .75rem 1.25rem; border-radius: var(--radius-md); font-size: .875rem; font-weight: 600;
   transition: background-color .2s, transform .2s;
   &:hover { background: color-mix(in oklab, var(--primary) 88%, black); }
   &:active { transform: scale(.98); }
@@ -117,13 +128,21 @@
 @utility btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   background: var(--card); color: var(--foreground);
-  padding: .75rem 1.25rem; border-radius: 9999px; font-size: .875rem; font-weight: 500;
+  padding: .75rem 1.25rem; border-radius: var(--radius-md); font-size: .875rem; font-weight: 600;
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent);
   transition: background-color .2s;
   &:hover { background: var(--secondary); }
 }
 
 @utility eyebrow {
-  font-size: .75rem; font-weight: 500; text-transform: uppercase;
-  letter-spacing: .14em; color: var(--terracotta);
+  font-size: .75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--terracotta);
+}
+
+@utility mosaic-band {
+  background: linear-gradient(90deg, var(--primary) 0 25%, var(--terracotta) 25% 50%, var(--sun) 50% 75%, var(--leaf) 75% 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
