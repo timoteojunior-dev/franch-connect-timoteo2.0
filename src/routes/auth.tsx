@@ -18,9 +18,20 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
+const ACADEMIC_LEVELS = [
+  "Ensino Secundário — 1º ciclo (7ª–9ª classe)",
+  "Ensino Secundário — 2º ciclo (10ª–12ª classe)",
+  "Ensino Técnico-Profissional",
+  "Ensino Superior — Licenciatura",
+  "Ensino Superior — Mestrado/Doutoramento",
+  "Professor(a)",
+  "Profissional / Autodidata",
+];
+
 function AuthPage() {
   const [mode, setMode] = useState<"in" | "up">("in");
   const [name, setName] = useState("");
+  const [acad, setAcad] = useState("");
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [busy, setBusy] = useState(false);
@@ -33,7 +44,7 @@ function AuthPage() {
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setBusy(true);
     if (mode === "up") {
-      const { error } = await supabase.auth.signUp({ email, password: pw, options: { emailRedirectTo: window.location.origin, data: { display_name: name } } });
+      const { error } = await supabase.auth.signUp({ email, password: pw, options: { emailRedirectTo: window.location.origin, data: { display_name: name, academic_level: acad } } });
       if (error) toast.error(error.message); else setSent(true);
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password: pw });
@@ -61,6 +72,15 @@ function AuthPage() {
             <div className="text-center text-xs text-ink/40">ou</div>
             <form onSubmit={submit} className="space-y-3">
               {mode === "up" && <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="O teu nome" className="w-full rounded-lg bg-background px-3 py-2.5 text-sm ring-1 ring-line" />}
+              {mode === "up" && (
+                <label className="block text-sm">
+                  <span className="mb-1 block text-ink/70">Nível académico</span>
+                  <select required value={acad} onChange={(e) => setAcad(e.target.value)} className="w-full rounded-lg bg-background px-3 py-2.5 text-sm ring-1 ring-line">
+                    <option value="" disabled>Escolhe o teu nível</option>
+                    {ACADEMIC_LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}
+                  </select>
+                </label>
+              )}
               <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="w-full rounded-lg bg-background px-3 py-2.5 text-sm ring-1 ring-line" />
               <input required type="password" minLength={6} value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Palavra-passe" className="w-full rounded-lg bg-background px-3 py-2.5 text-sm ring-1 ring-line" />
               <button disabled={busy} className="btn-primary w-full">{busy ? "Aguarda…" : mode === "in" ? "Entrar" : "Criar conta"}</button>
