@@ -16,6 +16,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Cria a tua conta para guardar o teu progresso de francês online." },
       { property: "og:title", content: "Entrar — Français+ Moçambique" },
       { property: "og:description", content: "Guarda o teu progresso em qualquer dispositivo." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,

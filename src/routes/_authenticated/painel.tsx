@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/Shell";
 import { A1_LESSONS, LEVELS } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
+import { StudentProfile } from "@/components/StudentProfile";
 
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
@@ -11,6 +12,8 @@ export const Route = createFileRoute("/_authenticated/painel")({
       { property: "og:title", content: "O meu painel — Français+" },
       { property: "og:description", content: "Acompanha o teu progresso em francês." },
       { name: "robots", content: "noindex" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Dashboard,
@@ -42,7 +45,7 @@ function Dashboard() {
           <p className="mt-2 text-sm text-ink/60">{synced ? "✓ O teu progresso está guardado online." : <>O teu progresso fica só neste dispositivo. <Link to="/auth" className="text-moss underline">Entra ou cria conta</Link> para o guardar online.</>}</p>
         </div>
         <div className="grid gap-4 lg:grid-cols-[1fr_1.5fr] lg:gap-5">
-          <aside className="surface p-6">
+          <aside className="surface border-t-4 border-t-primary p-6">
             <div className="text-sm text-ink/60">Nível actual</div>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="font-display text-3xl font-semibold">{p.level ?? "—"}</span>
@@ -64,7 +67,7 @@ function Dashboard() {
               <Stat v={p.answered} l="exercícios" /><Stat v={acc === null ? "—" : `${acc}%`} l="taxa de acerto" />
             </div>
           </aside>
-          <div className="surface p-6">
+          <div className="surface border-t-4 border-t-sun p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="text-sm text-ink/60">Mission du jour · {missionDone}/{MISSION.length}</div>
@@ -100,6 +103,7 @@ function Dashboard() {
             </div>
           </div>
         </div>
+        <div className="mt-5"><StudentProfile /></div>
       </section>
     </Shell>
   );

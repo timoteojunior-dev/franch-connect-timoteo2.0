@@ -9,6 +9,8 @@ export const Route = createFileRoute("/_authenticated/")({
       { name: "description", content: "Plataforma de francês para estudantes moçambicanos: teste de nível, aulas, gramática, vocabulário, leitura e preparação de exames." },
       { property: "og:title", content: "Français+ Moçambique — O teu francês começa aqui" },
       { property: "og:description", content: "Aprende, pratica e prepara-te para os teus desafios académicos e profissionais." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -33,7 +35,7 @@ function Home() {
           <span className="eyebrow inline-flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-terracotta" />A1 · A2 · B1 · B2 · C1 · C2
           </span>
-          <h1 className="mt-5 max-w-[16ch] font-display text-4xl font-semibold leading-[1.02] text-balance sm:text-5xl lg:text-[3.4rem]">O teu francês começa aqui.</h1>
+          <h1 className="mt-5 max-w-[16ch] font-display text-4xl font-bold leading-[1.02] text-balance sm:text-5xl lg:text-[3.4rem]">O teu francês <span className="text-primary">começa aqui.</span></h1>
           <p className="mt-6 max-w-[46ch] text-pretty text-ink/70">Aprende, pratica e prepara-te para os teus desafios académicos e profissionais — com conteúdo pensado para estudantes moçambicanos.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/aprender" className="btn-primary">Começar agora</Link>
@@ -46,7 +48,7 @@ function Home() {
           </div>
         </div>
         <div className="relative">
-          <div className="aspect-[5/4] overflow-hidden rounded-[20px] bg-line/40">
+          <div className="aspect-[5/4] overflow-hidden rounded-lg border-b-8 border-b-terracotta bg-line/40">
             <img src={hero} alt="Estudantes moçambicanos a estudar francês juntos" width={1200} height={960} className="h-full w-full object-cover" />
           </div>
           <div className="surface absolute -bottom-5 left-5 right-14 flex items-center gap-4 p-4">
@@ -63,7 +65,7 @@ function Home() {
         <h2 className="font-display text-2xl font-semibold sm:text-3xl">O que queres fazer hoje?</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {shortcuts.map((s) => (
-            <Link key={s.t} to={s.to} className="surface group p-5 transition-all hover:-translate-y-0.5 hover:bg-card">
+            <Link key={s.t} to={s.to} className={`surface group border-t-4 p-5 transition-all hover:-translate-y-0.5 hover:bg-card ${s.tone === "moss" ? "border-t-primary" : "border-t-terracotta"}`}>
               <div className={`grid size-9 place-items-center rounded-lg ${s.tone === "moss" ? "bg-moss/10 text-moss" : "bg-terracotta/10 text-terracotta"}`}>
                 <span className="text-lg leading-none">{s.icon}</span>
               </div>
