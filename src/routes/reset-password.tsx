@@ -38,10 +38,16 @@ function ResetPasswordPage() {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  async function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent): Promise<void> {
     e.preventDefault();
-    if (!isStrongPassword(password)) return toast.error("A palavra-passe ainda não cumpre todos os requisitos.");
-    if (password !== confirm) return toast.error("As palavras-passe não coincidem.");
+    if (!isStrongPassword(password)) {
+      toast.error("A palavra-passe ainda não cumpre todos os requisitos.");
+      return;
+    }
+    if (password !== confirm) {
+      toast.error("As palavras-passe não coincidem.");
+      return;
+    }
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password });
     setBusy(false);
