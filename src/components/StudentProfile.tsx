@@ -17,7 +17,7 @@ export function StudentProfile() {
     supabase.from("profiles").select("display_name, academic_level").eq("id", user.id).maybeSingle()
       .then(({ data, error }) => {
         if (error) toast.error("Não foi possível carregar o perfil.");
-        setName(data?.display_name ?? user.user_metadata.display_name ?? user.user_metadata.full_name ?? "");
+        setName(data?.display_name ?? user.user_metadata['display_name'] ?? user.user_metadata['full_name'] ?? "");
         setAcademicLevel(data?.academic_level ?? "");
         setLoading(false);
       });

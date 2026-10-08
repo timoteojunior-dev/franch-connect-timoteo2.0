@@ -31,7 +31,9 @@ function ResetPasswordPage() {
   useEffect(() => {
     setRecovery(window.location.hash.includes("type=recovery"));
     const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") setRecovery(true);
+      if (event === "PASSWORD_RECOVERY") {
+        setRecovery(true);
+      }
     });
     return () => data.subscription.unsubscribe();
   }, []);
