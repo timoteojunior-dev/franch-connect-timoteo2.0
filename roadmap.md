@@ -8,6 +8,7 @@
 - [x] Gramática, Vocabulário, Leitura
 - [x] Painel com missão do dia, XP, sequência e perfil
 - [x] Contas (registo/login/recuperação) e progresso na nuvem
+- [x] Ativar contas sem confirmação de email e exigir palavra-passe forte
 - [x] Listening básico, pesquisa global
 - [x] Perfil essencial com nome e nível académico
 
