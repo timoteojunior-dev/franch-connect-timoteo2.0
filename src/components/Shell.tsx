@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/lib/auth";
 import { clearLocalProgress } from "@/lib/progress";
@@ -11,11 +11,11 @@ function AccountButton() {
   const { user, ready } = useUser();
   const nav = useNavigate();
   if (!ready) return null;
-  if (!user) return <Link to="/auth" className="text-ink/70 hover:text-ink">Entrar</Link>;
+  if (!user) return <Link to="/auth" className="btn-ghost py-2 text-sm">Entrar</Link>;
   return (
-    <Button variant="ghost" size="sm" className="text-ink/70" onClick={async () => {
+    <Button variant="ghost" size="sm" className="text-ink/70 transition-colors hover:text-ink" onClick={async () => {
       await supabase.auth.signOut(); clearLocalProgress(); nav({ to: "/auth", replace: true });
-    }}><LogOut />Sair</Button>
+    }}><LogOut className="size-4" />Sair</Button>
   );
 }
 
@@ -36,40 +36,72 @@ const bottom = [
 ] as const;
 
 export function Shell({ children }: { children: ReactNode }) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const h = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", h, { passive: true });
+    h();
+    return () => window.removeEventListener("scroll", h);
+  }, []);
+
   return (
     <div className="min-h-screen pb-20 lg:pb-0">
-      <div className="h-1 w-full mosaic-band" />
+      <div className="h-1 w-full mosaic-band-animated" />
+      <div className={`sticky top-0 z-40 transition-all duration-300 ${scrolled ? "glass shadow-[var(--shadow-soft)]" : "bg-background"}`}>
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+          <header className="flex items-center justify-between py-4">
+            <Link to="/" className="flex items-baseline gap-2 group">
+              <span className="grid size-9 place-items-center rounded-lg bg-primary font-display text-sm font-bold text-primary-foreground transition-transform group-hover:scale-105">F+</span>
+              <span className="font-display text-xl font-bold tracking-tight">Français+</span>
+              <span className="hidden text-xs font-semibold uppercase tracking-wider text-terracotta sm:inline">Moçambique</span>
+            </Link>
+            <nav className="hidden items-center gap-6 text-sm font-medium md:flex" aria-label="Principal">
+              {nav.map((n) => (
+                <Link key={n.to} to={n.to} className="relative py-1 text-ink/60 transition-colors hover:text-ink" activeProps={{ className: "text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary" }}>{n.label}</Link>
+              ))}
+              <ThemeToggle />
+              <Link to="/painel" className="btn-primary py-2 text-sm">O meu painel</Link>
+              <AccountButton />
+            </nav>
+            <div className="flex items-center gap-2 md:hidden">
+              <ThemeToggle />
+            </div>
+          </header>
+        </div>
+      </div>
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
-        <header className="flex items-center justify-between border-b border-line py-5">
-          <Link to="/" className="flex items-baseline gap-1.5">
-            <span className="grid size-9 place-items-center rounded-md bg-primary font-display text-sm font-bold text-primary-foreground">F+</span>
-            <span className="font-display text-xl font-bold">Français+</span>
-            <span className="hidden text-xs font-semibold uppercase text-terracotta sm:inline">Moçambique</span>
-          </Link>
-          <nav className="hidden items-center gap-7 text-sm font-medium md:flex" aria-label="Principal">
-            {nav.map((n) => (
-              <Link key={n.to} to={n.to} className="text-ink/70 transition-colors hover:text-ink" activeProps={{ className: "text-ink" }}>{n.label}</Link>
-            ))}
-            <ThemeToggle />
-            <Link to="/painel" className="btn-primary py-2">O meu painel</Link>
-            <AccountButton />
-          </nav>
-        </header>
-        <main>{children}</main>
-        <footer className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-line py-10 sm:flex-row sm:items-center">
-          <div className="font-display text-lg font-bold">Français+ <span className="text-terracotta">Moçambique</span></div>
-          <div className="text-sm text-ink/50">Aprender. Praticar. Preparar. Comunicar. Evoluir.</div>
+        <main className="animate-fade-in">{children}</main>
+        <footer className="mt-20 border-t border-line py-10">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <div>
+              <div className="font-display text-lg font-bold">Français+ <span className="text-terracotta">Moçambique</span></div>
+              <div className="mt-1 text-sm text-ink/40">Aprender. Praticar. Preparar. Comunicar. Evoluir.</div>
+            </div>
+            <div className="flex flex-wrap gap-4 text-xs text-ink/40">
+              <Link to="/aprender" className="hover:text-ink/70">Percurso</Link>
+              <Link to="/gramatica" className="hover:text-ink/70">Gramática</Link>
+              <Link to="/vocabulario" className="hover:text-ink/70">Vocabulário</Link>
+              <Link to="/exames" className="hover:text-ink/70">Exames</Link>
+              <Link to="/praticar" className="hover:text-ink/70">Praticar</Link>
+            </div>
+          </div>
+          <div className="mt-6 flex items-center gap-2">
+            <div className="h-1 w-8 rounded-full bg-primary" />
+            <div className="h-1 w-8 rounded-full bg-terracotta" />
+            <div className="h-1 w-8 rounded-full bg-sun" />
+            <div className="h-1 w-8 rounded-full bg-leaf" />
+          </div>
         </footer>
       </div>
-      <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-card/80 backdrop-blur-md lg:hidden" aria-label="Navegação inferior">
+      <nav className="fixed inset-x-0 bottom-0 z-50 glass lg:hidden" aria-label="Navegação inferior">
         <div className="grid grid-cols-5">
           {bottom.map((b) => {
             const Icon = b.icon;
             return (
             <Link key={b.label} to={b.to} activeOptions={{ exact: b.to === "/" }}
-              className="flex flex-col items-center gap-1 py-2.5 text-ink/50" activeProps={{ className: "text-moss" }}>
-              <Icon className="size-4" aria-hidden />
-              <span className="text-[11px] font-medium">{b.label}</span>
+              className="flex flex-col items-center gap-1 py-2.5 text-ink/40 transition-colors" activeProps={{ className: "text-moss" }}>
+              <Icon className="size-5" aria-hidden />
+              <span className="text-[10px] font-semibold">{b.label}</span>
             </Link>
           )})}
         </div>
@@ -80,19 +112,19 @@ export function Shell({ children }: { children: ReactNode }) {
 
 export function PageHead({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) {
   return (
-    <div className="pb-8 pt-6">
+    <div className="pb-8 pt-8 animate-slide-up">
       <div className="eyebrow">{eyebrow}</div>
-      <h1 className="mt-3 max-w-[22ch] font-display text-3xl font-semibold text-balance sm:text-4xl">{title}</h1>
-      {children && <div className="mt-4 max-w-[60ch] text-ink/70">{children}</div>}
+      <h1 className="mt-3 max-w-[22ch] font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h1>
+      {children && <div className="mt-4 max-w-[60ch] text-ink/60 leading-relaxed">{children}</div>}
     </div>
   );
 }
 
 export function Soon({ title, phase }: { title: string; phase: string }) {
   return (
-    <div className="surface flex items-center justify-between gap-4 p-5">
+    <div className="surface flex items-center justify-between gap-4 p-5 opacity-80">
       <span className="font-medium">{title}</span>
-      <span className="rounded-full bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracotta">Em breve · {phase}</span>
+      <span className="rounded-full bg-terracotta/10 px-3 py-1 text-xs font-semibold text-terracotta">{phase}</span>
     </div>
   );
 }
