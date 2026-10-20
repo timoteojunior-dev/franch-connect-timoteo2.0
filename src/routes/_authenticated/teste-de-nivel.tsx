@@ -12,6 +12,8 @@ export const Route = createFileRoute("/_authenticated/teste-de-nivel")({
       { name: "description", content: "Descobre o teu nível de francês (A1 a B2) em poucos minutos e recebe um percurso recomendado." },
       { property: "og:title", content: "Quel est ton niveau de français ?" },
       { property: "og:description", content: "Teste diagnóstico gratuito de gramática, vocabulário e leitura." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: LevelTest,

@@ -14,11 +14,17 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedAprenderRouteImport } from './routes/_authenticated/aprender'
+import { Route as AuthenticatedBlogRouteImport } from './routes/_authenticated/blog'
+import { Route as AuthenticatedCertificadosRouteImport } from './routes/_authenticated/certificados'
+import { Route as AuthenticatedComunidadeRouteImport } from './routes/_authenticated/comunidade'
+import { Route as AuthenticatedCulturaRouteImport } from './routes/_authenticated/cultura'
 import { Route as AuthenticatedExamesRouteImport } from './routes/_authenticated/exames'
 import { Route as AuthenticatedGramaticaRouteImport } from './routes/_authenticated/gramatica'
+import { Route as AuthenticatedIaRouteImport } from './routes/_authenticated/ia'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as AuthenticatedPesquisaRouteImport } from './routes/_authenticated/pesquisa'
 import { Route as AuthenticatedPraticarRouteImport } from './routes/_authenticated/praticar'
+import { Route as AuthenticatedPremiumRouteImport } from './routes/_authenticated/premium'
 import { Route as AuthenticatedTesteDeNivelRouteImport } from './routes/_authenticated/teste-de-nivel'
 import { Route as AuthenticatedVocabularioRouteImport } from './routes/_authenticated/vocabulario'
 import { Route as AuthenticatedAulaSlugRouteImport } from './routes/_authenticated/aula.$slug'
@@ -47,6 +53,27 @@ const AuthenticatedAprenderRoute = AuthenticatedAprenderRouteImport.update({
   path: '/aprender',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedBlogRoute = AuthenticatedBlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCertificadosRoute =
+  AuthenticatedCertificadosRouteImport.update({
+    id: '/certificados',
+    path: '/certificados',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedComunidadeRoute = AuthenticatedComunidadeRouteImport.update({
+  id: '/comunidade',
+  path: '/comunidade',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCulturaRoute = AuthenticatedCulturaRouteImport.update({
+  id: '/cultura',
+  path: '/cultura',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedExamesRoute = AuthenticatedExamesRouteImport.update({
   id: '/exames',
   path: '/exames',
@@ -55,6 +82,11 @@ const AuthenticatedExamesRoute = AuthenticatedExamesRouteImport.update({
 const AuthenticatedGramaticaRoute = AuthenticatedGramaticaRouteImport.update({
   id: '/gramatica',
   path: '/gramatica',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedIaRoute = AuthenticatedIaRouteImport.update({
+  id: '/ia',
+  path: '/ia',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
@@ -70,6 +102,11 @@ const AuthenticatedPesquisaRoute = AuthenticatedPesquisaRouteImport.update({
 const AuthenticatedPraticarRoute = AuthenticatedPraticarRouteImport.update({
   id: '/praticar',
   path: '/praticar',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPremiumRoute = AuthenticatedPremiumRouteImport.update({
+  id: '/premium',
+  path: '/premium',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedTesteDeNivelRoute =
@@ -95,11 +132,17 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/aprender': typeof AuthenticatedAprenderRoute
+  '/blog': typeof AuthenticatedBlogRoute
+  '/certificados': typeof AuthenticatedCertificadosRoute
+  '/comunidade': typeof AuthenticatedComunidadeRoute
+  '/cultura': typeof AuthenticatedCulturaRoute
   '/exames': typeof AuthenticatedExamesRoute
   '/gramatica': typeof AuthenticatedGramaticaRoute
+  '/ia': typeof AuthenticatedIaRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/pesquisa': typeof AuthenticatedPesquisaRoute
   '/praticar': typeof AuthenticatedPraticarRoute
+  '/premium': typeof AuthenticatedPremiumRoute
   '/teste-de-nivel': typeof AuthenticatedTesteDeNivelRoute
   '/vocabulario': typeof AuthenticatedVocabularioRoute
   '/aula/$slug': typeof AuthenticatedAulaSlugRoute
@@ -108,11 +151,17 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/aprender': typeof AuthenticatedAprenderRoute
+  '/blog': typeof AuthenticatedBlogRoute
+  '/certificados': typeof AuthenticatedCertificadosRoute
+  '/comunidade': typeof AuthenticatedComunidadeRoute
+  '/cultura': typeof AuthenticatedCulturaRoute
   '/exames': typeof AuthenticatedExamesRoute
   '/gramatica': typeof AuthenticatedGramaticaRoute
+  '/ia': typeof AuthenticatedIaRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/pesquisa': typeof AuthenticatedPesquisaRoute
   '/praticar': typeof AuthenticatedPraticarRoute
+  '/premium': typeof AuthenticatedPremiumRoute
   '/teste-de-nivel': typeof AuthenticatedTesteDeNivelRoute
   '/vocabulario': typeof AuthenticatedVocabularioRoute
   '/': typeof AuthenticatedIndexRoute
@@ -124,11 +173,17 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/aprender': typeof AuthenticatedAprenderRoute
+  '/_authenticated/blog': typeof AuthenticatedBlogRoute
+  '/_authenticated/certificados': typeof AuthenticatedCertificadosRoute
+  '/_authenticated/comunidade': typeof AuthenticatedComunidadeRoute
+  '/_authenticated/cultura': typeof AuthenticatedCulturaRoute
   '/_authenticated/exames': typeof AuthenticatedExamesRoute
   '/_authenticated/gramatica': typeof AuthenticatedGramaticaRoute
+  '/_authenticated/ia': typeof AuthenticatedIaRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/_authenticated/pesquisa': typeof AuthenticatedPesquisaRoute
   '/_authenticated/praticar': typeof AuthenticatedPraticarRoute
+  '/_authenticated/premium': typeof AuthenticatedPremiumRoute
   '/_authenticated/teste-de-nivel': typeof AuthenticatedTesteDeNivelRoute
   '/_authenticated/vocabulario': typeof AuthenticatedVocabularioRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
@@ -141,11 +196,17 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/aprender'
+    | '/blog'
+    | '/certificados'
+    | '/comunidade'
+    | '/cultura'
     | '/exames'
     | '/gramatica'
+    | '/ia'
     | '/painel'
     | '/pesquisa'
     | '/praticar'
+    | '/premium'
     | '/teste-de-nivel'
     | '/vocabulario'
     | '/aula/$slug'
@@ -154,11 +215,17 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/aprender'
+    | '/blog'
+    | '/certificados'
+    | '/comunidade'
+    | '/cultura'
     | '/exames'
     | '/gramatica'
+    | '/ia'
     | '/painel'
     | '/pesquisa'
     | '/praticar'
+    | '/premium'
     | '/teste-de-nivel'
     | '/vocabulario'
     | '/'
@@ -169,11 +236,17 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/_authenticated/aprender'
+    | '/_authenticated/blog'
+    | '/_authenticated/certificados'
+    | '/_authenticated/comunidade'
+    | '/_authenticated/cultura'
     | '/_authenticated/exames'
     | '/_authenticated/gramatica'
+    | '/_authenticated/ia'
     | '/_authenticated/painel'
     | '/_authenticated/pesquisa'
     | '/_authenticated/praticar'
+    | '/_authenticated/premium'
     | '/_authenticated/teste-de-nivel'
     | '/_authenticated/vocabulario'
     | '/_authenticated/'
@@ -223,6 +296,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAprenderRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/blog': {
+      id: '/_authenticated/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof AuthenticatedBlogRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/certificados': {
+      id: '/_authenticated/certificados'
+      path: '/certificados'
+      fullPath: '/certificados'
+      preLoaderRoute: typeof AuthenticatedCertificadosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/comunidade': {
+      id: '/_authenticated/comunidade'
+      path: '/comunidade'
+      fullPath: '/comunidade'
+      preLoaderRoute: typeof AuthenticatedComunidadeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/cultura': {
+      id: '/_authenticated/cultura'
+      path: '/cultura'
+      fullPath: '/cultura'
+      preLoaderRoute: typeof AuthenticatedCulturaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/exames': {
       id: '/_authenticated/exames'
       path: '/exames'
@@ -235,6 +336,13 @@ declare module '@tanstack/react-router' {
       path: '/gramatica'
       fullPath: '/gramatica'
       preLoaderRoute: typeof AuthenticatedGramaticaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ia': {
+      id: '/_authenticated/ia'
+      path: '/ia'
+      fullPath: '/ia'
+      preLoaderRoute: typeof AuthenticatedIaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/painel': {
@@ -256,6 +364,13 @@ declare module '@tanstack/react-router' {
       path: '/praticar'
       fullPath: '/praticar'
       preLoaderRoute: typeof AuthenticatedPraticarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/premium': {
+      id: '/_authenticated/premium'
+      path: '/premium'
+      fullPath: '/premium'
+      preLoaderRoute: typeof AuthenticatedPremiumRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/teste-de-nivel': {
@@ -284,11 +399,17 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAprenderRoute: typeof AuthenticatedAprenderRoute
+  AuthenticatedBlogRoute: typeof AuthenticatedBlogRoute
+  AuthenticatedCertificadosRoute: typeof AuthenticatedCertificadosRoute
+  AuthenticatedComunidadeRoute: typeof AuthenticatedComunidadeRoute
+  AuthenticatedCulturaRoute: typeof AuthenticatedCulturaRoute
   AuthenticatedExamesRoute: typeof AuthenticatedExamesRoute
   AuthenticatedGramaticaRoute: typeof AuthenticatedGramaticaRoute
+  AuthenticatedIaRoute: typeof AuthenticatedIaRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
   AuthenticatedPesquisaRoute: typeof AuthenticatedPesquisaRoute
   AuthenticatedPraticarRoute: typeof AuthenticatedPraticarRoute
+  AuthenticatedPremiumRoute: typeof AuthenticatedPremiumRoute
   AuthenticatedTesteDeNivelRoute: typeof AuthenticatedTesteDeNivelRoute
   AuthenticatedVocabularioRoute: typeof AuthenticatedVocabularioRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
@@ -297,11 +418,17 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAprenderRoute: AuthenticatedAprenderRoute,
+  AuthenticatedBlogRoute: AuthenticatedBlogRoute,
+  AuthenticatedCertificadosRoute: AuthenticatedCertificadosRoute,
+  AuthenticatedComunidadeRoute: AuthenticatedComunidadeRoute,
+  AuthenticatedCulturaRoute: AuthenticatedCulturaRoute,
   AuthenticatedExamesRoute: AuthenticatedExamesRoute,
   AuthenticatedGramaticaRoute: AuthenticatedGramaticaRoute,
+  AuthenticatedIaRoute: AuthenticatedIaRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
   AuthenticatedPesquisaRoute: AuthenticatedPesquisaRoute,
   AuthenticatedPraticarRoute: AuthenticatedPraticarRoute,
+  AuthenticatedPremiumRoute: AuthenticatedPremiumRoute,
   AuthenticatedTesteDeNivelRoute: AuthenticatedTesteDeNivelRoute,
   AuthenticatedVocabularioRoute: AuthenticatedVocabularioRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,

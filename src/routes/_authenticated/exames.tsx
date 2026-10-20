@@ -8,6 +8,8 @@ export const Route = createFileRoute("/_authenticated/exames")({
       { name: "description", content: "Exames nacionais, exames de admissão, DELF/DALF e recursos úteis para estudantes de francês." },
       { property: "og:title", content: "Exames & Admissão — Français+" },
       { property: "og:description", content: "Centro de exames e recursos de francês." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Exams,

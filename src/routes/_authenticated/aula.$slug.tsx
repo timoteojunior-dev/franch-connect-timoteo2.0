@@ -18,6 +18,8 @@ export const Route = createFileRoute("/_authenticated/aula/$slug")({
       { name: "description", content: loaderData.objective },
       { property: "og:title", content: `${loaderData.title} — Aula de francês A1` },
       { property: "og:description", content: loaderData.objective },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   } : { meta: [{ title: "Aula não encontrada" }, { name: "robots", content: "noindex" }] },
   notFoundComponent: () => <Shell><p className="py-20 text-center">Aula não encontrada.</p></Shell>,
@@ -33,11 +35,12 @@ function speak(t: string) {
 function LessonPage() {
   const { slug } = Route.useLoaderData();
   const idx = A1_LESSONS.findIndex((l) => l.slug === slug);
-  const l = A1_LESSONS[idx]!;
+  const l = A1_LESSONS[idx];
   const next = A1_LESSONS[idx + 1];
   const { recordAnswer, completeLesson } = useProgress();
   const [finished, setFinished] = useState(false);
 
+  if (!l) return <Shell><p>Aula não encontrada.</p></Shell>;
   return (
     <Shell>
       <nav className="text-sm text-ink/55" aria-label="Onde estou">

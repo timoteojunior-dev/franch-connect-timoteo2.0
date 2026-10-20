@@ -10,6 +10,8 @@ export const Route = createFileRoute("/_authenticated/aprender")({
       { name: "description", content: "Percurso de francês por níveis CEFR, com módulos, aulas e exercícios." },
       { property: "og:title", content: "O teu percurso de francês, do A1 ao C2" },
       { property: "og:description", content: "Módulos e aulas organizados por nível." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Learn,
@@ -36,7 +38,7 @@ function Learn() {
         <div className="flex items-end justify-between">
           <div>
             <h2 className="font-display text-2xl font-semibold">A1 — Débutant</h2>
-            <p className="mt-1 text-sm text-ink/60">{LEVELS[0]!.description}</p>
+            <p className="mt-1 text-sm text-ink/60">{LEVELS[0]?.description}</p>
           </div>
           <span className="text-sm text-ink/60">{done}/{A1_LESSONS.length} aulas</span>
         </div>
@@ -48,7 +50,7 @@ function Learn() {
               {A1_LESSONS.filter((l) => l.module === m).map((l) => {
                 const ok = p.completedLessons.includes(l.slug);
                 return (
-                  <Link key={l.slug} to="/aula/$slug" params={{ slug: l.slug }} className="surface flex items-center gap-4 p-5 transition-colors hover:bg-card">
+                  <Link key={l.slug} to="/aula/$slug" params={{ slug: l.slug }} className="surface card-hover flex items-center gap-4 border-l-4 border-l-primary p-5">
                     <span className={`grid size-8 shrink-0 place-items-center rounded-full text-xs ${ok ? "bg-moss text-primary-foreground" : "ring-1 ring-line"}`}>{ok ? "✓" : ""}</span>
                     <div>
                       <div className="font-medium">{l.title}</div>

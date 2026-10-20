@@ -9,6 +9,8 @@ export const Route = createFileRoute("/_authenticated/gramatica")({
       { name: "description", content: "Gramática francesa do A1 ao C2 com explicações em português." },
       { property: "og:title", content: "Grammaire française, explicada em português" },
       { property: "og:description", content: "Tópicos de gramática organizados por nível CEFR." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Grammar,
@@ -29,7 +31,7 @@ function Grammar() {
               <h2 className="font-display text-xl font-semibold">{lv.id} <span className="text-base font-normal text-ink/55">— {lv.name}</span></h2>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {topics.map((t) => t.lesson ? (
-                  <Link key={t.title} to="/aula/$slug" params={{ slug: t.lesson }} className="surface p-4 transition-colors hover:bg-card">
+                  <Link key={t.title} to="/aula/$slug" params={{ slug: t.lesson }} className="surface card-hover border-t-2 border-t-primary p-4">
                     <div className="font-medium">{t.title}</div><div className="mt-1 text-xs text-moss">Aula disponível →</div>
                   </Link>
                 ) : (
