@@ -46,7 +46,7 @@ function Vocab() {
         {list.map((v) => {
           const saved = p.savedWords.includes(v.fr);
           return (
-            <div key={v.fr} className="surface card-hover group border-t-2 border-t-primary p-5">
+            <div key={v.fr} className="surface card-hover vocabulary-card group border-t-2 border-t-primary p-5">
               <div className="flex items-start justify-between gap-2">
                 <div><div className="font-display text-lg font-semibold">{v.fr}</div><div className="text-sm text-ink/60">{v.pt}</div></div>
                 <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] text-ink/60">A1 · {v.cat}</span>

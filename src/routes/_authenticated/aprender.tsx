@@ -44,7 +44,7 @@ function Learn() {
         </div>
         <div className="mt-3 h-1.5 rounded-full bg-line"><div className="h-full rounded-full bg-moss transition-all" style={{ width: `${(done / A1_LESSONS.length) * 100}%` }} /></div>
         {[1, 2].map((m) => (
-          <div key={m} className="mt-8">
+          <div key={m} className="mt-8 border-l-2 border-line pl-5">
             <div className="text-xs font-medium uppercase tracking-[0.12em] text-ink/45">Módulo {m}</div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {A1_LESSONS.filter((l) => l.module === m).map((l) => {

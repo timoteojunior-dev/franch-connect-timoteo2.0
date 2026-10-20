@@ -34,7 +34,7 @@ const shortcuts = [
 const counters = [
   { end: LEVELS.length, label: "Níveis CEFR", suffix: "" },
   { end: A1_LESSONS.reduce((n, l) => n + l.exercises.length, 0) + LEVEL_TEST.length + READINGS.reduce((n, r) => n + r.questions.length, 0), label: "Perguntas disponíveis", suffix: "" },
-  { end: VOCAB.length, label: "Palavras no caderno", suffix: "" },
+  { end: VOCAB.length, label: "Palavras disponíveis", suffix: "" },
   { end: A1_LESSONS.length, label: "Aulas A1", suffix: "" },
 ];
 

@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/aula/$slug")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
-  } : { meta: [{ title: "Aula não encontrada" }, { name: "robots", content: "noindex" }] },
+  } : { meta: [{ title: "Aula indisponível — Français+ Moçambique" }, { name: "description", content: "Esta aula de francês não está disponível." }, { property: "og:title", content: "Aula indisponível — Français+" }, { property: "og:description", content: "Continua a aprender com as aulas disponíveis." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] },
   notFoundComponent: () => <Shell><p className="py-20 text-center">Aula não encontrada.</p></Shell>,
   errorComponent: () => <Shell><p className="py-20 text-center">Não foi possível carregar a aula.</p></Shell>,
   component: LessonPage,

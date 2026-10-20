@@ -162,6 +162,12 @@
   }
 }
 
+@utility vocabulary-card {
+  perspective: 900px;
+  & > div:first-child { transition: transform .25s ease; transform-origin: left center; }
+  &:hover > div:first-child { transform: rotateY(-6deg); }
+}
+
 @utility card-glow-moss {
   transition: box-shadow 0.3s ease, transform 0.3s ease;
   &:hover {

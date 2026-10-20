@@ -37,8 +37,8 @@ function Exams() {
       <h2 className="mt-12 font-display text-2xl font-semibold">🔗 Recursos úteis</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {links.map((l) => (
-          <a key={l.u} href={l.u} target="_blank" rel="noopener noreferrer" className="surface p-5 hover:bg-card">
-            <div className="text-xs text-terracotta">{l.c}</div>
+          <a key={l.u} href={l.u} target="_blank" rel="noopener noreferrer" className="surface card-hover p-5">
+            <div className="inline-block rounded-md bg-terracotta/10 px-2 py-1 text-xs text-terracotta">{l.c}</div>
             <div className="mt-1 font-medium">{l.t} ↗</div>
             <div className="text-xs text-ink/50">{new URL(l.u).hostname}</div>
           </a>
