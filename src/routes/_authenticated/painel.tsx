@@ -4,6 +4,7 @@ import { A1_LESSONS, LEVELS } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
 import { StudentProfile } from "@/components/StudentProfile";
 import { Flame, Star, BookOpen, Target, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
@@ -108,8 +109,8 @@ function Dashboard() {
                 const Icon = m.icon;
                 return (
                   <div key={m.k} className={`flex items-center gap-3 rounded-xl px-4 py-3 transition-all ${ok ? "bg-moss/5 ring-1 ring-moss/15" : "ring-1 ring-line hover:bg-secondary/50"}`}>
-                    <button onClick={() => toggleMission(m.k)} aria-pressed={ok} aria-label={`Marcar ${m.t}`}
-                      className={`grid size-6 shrink-0 place-items-center rounded-full text-xs transition-all ${ok ? "bg-moss text-primary-foreground animate-check-pop" : "ring-1 ring-ink/15 hover:ring-moss/40"}`}>{ok ? "✓" : ""}</button>
+                    <Button variant="ghost" size="icon" onClick={() => toggleMission(m.k)} aria-pressed={ok} aria-label={`Marcar ${m.t}`}
+                      className={`grid size-6 shrink-0 place-items-center rounded-full p-0 text-xs transition-all ${ok ? "bg-moss text-primary-foreground animate-check-pop" : "ring-1 ring-ink/15 hover:ring-moss/40"}`}>{ok ? "✓" : ""}</Button>
                     <Icon className="size-4 text-ink/35" />
                     <Link to={m.to} className={`flex-1 text-sm font-medium ${ok ? "text-ink/40 line-through" : ""}`}>{m.t}</Link>
                   </div>
@@ -122,11 +123,11 @@ function Dashboard() {
               <div className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink/35">Recomendado para ti</div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {nextLesson && (
-                  <Link to="/aula/$slug" params={{ slug: nextLesson.slug }} className="surface p-4 card-hover">
+                  <Link to="/aula/$slug" params={{ slug: nextLesson.slug }} className="rounded-md border border-line p-4 transition-colors hover:bg-secondary">
                     <div className="text-sm font-semibold">{nextLesson.title}</div><div className="mt-0.5 text-xs text-ink/45">Próxima aula · A1</div>
                   </Link>
                 )}
-                <Link to="/praticar" className="surface p-4 card-hover">
+                <Link to="/praticar" className="rounded-md border border-line p-4 transition-colors hover:bg-secondary">
                   <div className="text-sm font-semibold">La journée de Célia</div><div className="mt-0.5 text-xs text-ink/45">Leitura · A1 · 3 min</div>
                 </Link>
               </div>
@@ -141,7 +142,7 @@ function Dashboard() {
 
 function StatCard({ icon, value, label }: { icon: React.ReactNode; value: number | string; label: string }) {
   return (
-    <div className="glass p-4 flex items-center gap-3 card-hover">
+    <div className="glass min-w-0 p-4 flex flex-wrap items-center gap-3 card-hover">
       <div className="grid size-10 place-items-center rounded-xl bg-secondary/60">{icon}</div>
       <div>
         <div className="font-display text-lg font-bold">{value}</div>
