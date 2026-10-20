@@ -65,10 +65,9 @@ function AuthPage() {
       <ThemeToggle className="fixed right-5 top-5 z-20 bg-card" />
       <section className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-5xl overflow-hidden rounded-lg border border-border bg-card shadow-2xl shadow-foreground/10">
         <aside className="relative hidden w-[46%] flex-col overflow-hidden bg-primary p-10 text-primary-foreground md:flex lg:p-12">
-          <div className="absolute -left-24 -top-24 size-64 rounded-full bg-terracotta/35" />
-          <div className="absolute -bottom-28 -right-24 size-80 rounded-full bg-sun/30" />
+          <div className="absolute inset-x-0 top-0 h-1 mosaic-band-animated" />
           <div className="relative z-10 flex items-center gap-3"><span className="grid size-11 place-items-center rounded-md bg-primary-foreground font-bold text-primary">F+</span><span className="text-2xl font-bold">Français+ <span className="font-normal opacity-80">Moçambique</span></span></div>
-          <div className="relative z-10 my-auto">
+          <div className="relative z-10 my-auto animate-slide-up">
             <Globe2 className="mb-6 size-9 text-sun" />
             <h1 className="max-w-[10ch] text-5xl font-bold leading-[1.08]">Aprende francês <span className="text-sun">sem fronteiras.</span></h1>
             <p className="mt-6 max-w-sm text-lg text-primary-foreground/75">Uma experiência educativa ligada a Moçambique e aberta ao mundo francófono.</p>

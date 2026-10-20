@@ -5,7 +5,8 @@ import { useUser } from "@/lib/auth";
 import { clearLocalProgress } from "@/lib/progress";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
-import { BookOpen, CircleUserRound, GraduationCap, House, LibraryBig, LogOut, PencilLine, Search } from "lucide-react";
+import { CircleUserRound, GraduationCap, House, LibraryBig, LogOut, PencilLine, Menu } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 function AccountButton() {
   const { user, ready } = useUser();
@@ -26,6 +27,22 @@ const nav = [
   { to: "/exames", label: "Exames" },
   { to: "/pesquisa", label: "Pesquisar" },
 ] as const;
+
+const explore = [
+  { to: "/ia", label: "Professeur IA" }, { to: "/cultura", label: "Cultura" },
+  { to: "/comunidade", label: "Comunidade" }, { to: "/blog", label: "Blog" },
+  { to: "/certificados", label: "Certificados" }, { to: "/premium", label: "Premium" },
+] as const;
+
+function ExploreMenu() {
+  return <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Explorar"><Menu /></Button></DropdownMenuTrigger>
+    <DropdownMenuContent align="end"><DropdownMenuLabel>Estudar</DropdownMenuLabel>
+      {nav.map((n) => <DropdownMenuItem asChild key={n.to}><Link to={n.to}>{n.label}</Link></DropdownMenuItem>)}
+      <DropdownMenuSeparator /><DropdownMenuLabel>Em breve</DropdownMenuLabel>
+      {explore.map((n) => <DropdownMenuItem asChild key={n.to}><Link to={n.to}>{n.label}</Link></DropdownMenuItem>)}
+      <DropdownMenuSeparator /><DropdownMenuItem asChild><Link to="/painel">O meu painel</Link></DropdownMenuItem>
+    </DropdownMenuContent></DropdownMenu>;
+}
 
 const bottom = [
   { to: "/", label: "Início", icon: House },
@@ -55,16 +72,18 @@ export function Shell({ children }: { children: ReactNode }) {
               <span className="font-display text-xl font-bold tracking-tight">Français+</span>
               <span className="hidden text-xs font-semibold uppercase tracking-wider text-terracotta sm:inline">Moçambique</span>
             </Link>
-            <nav className="hidden items-center gap-6 text-sm font-medium md:flex" aria-label="Principal">
+            <nav className="hidden items-center gap-4 text-sm font-medium xl:flex" aria-label="Principal">
               {nav.map((n) => (
                 <Link key={n.to} to={n.to} className="relative py-1 text-ink/60 transition-colors hover:text-ink" activeProps={{ className: "text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary" }}>{n.label}</Link>
               ))}
               <ThemeToggle />
+              <ExploreMenu />
               <Link to="/painel" className="btn-primary py-2 text-sm">O meu painel</Link>
               <AccountButton />
             </nav>
-            <div className="flex items-center gap-2 md:hidden">
+            <div className="flex items-center gap-2 xl:hidden">
               <ThemeToggle />
+              <ExploreMenu />
             </div>
           </header>
         </div>
@@ -102,6 +121,7 @@ export function Shell({ children }: { children: ReactNode }) {
               className="flex flex-col items-center gap-1 py-2.5 text-ink/40 transition-colors" activeProps={{ className: "text-moss" }}>
               <Icon className="size-5" aria-hidden />
               <span className="text-[10px] font-semibold">{b.label}</span>
+              <span className="size-1 rounded-full bg-current opacity-0 [[data-status=active]_&]:opacity-100" />
             </Link>
           )})}
         </div>
@@ -124,7 +144,7 @@ export function Soon({ title, phase }: { title: string; phase: string }) {
   return (
     <div className="surface flex items-center justify-between gap-4 p-5 opacity-80">
       <span className="font-medium">{title}</span>
-      <span className="rounded-full bg-terracotta/10 px-3 py-1 text-xs font-semibold text-terracotta">{phase}</span>
+      <span className="shrink-0 rounded-full bg-terracotta/10 px-3 py-1 text-xs font-semibold text-terracotta">Em breve · {phase}</span>
     </div>
   );
 }

@@ -14,3 +14,9 @@
 
 ## Fases 2–4
 - Exames nacionais/admissão, simulados, biblioteca, A2/B1, Professeur IA, speaking, DELF/DALF
+
+## Redesign premium aprovado
+- [ ] Polir tema, navegação e acesso
+- [ ] Renovar início, painel e páginas de estudo
+- [ ] Criar páginas identificadas como futuras para IA, cultura, comunidade, blog, certificados e premium
+- [ ] Verificar navegação, modos claro/escuro e tamanhos de ecrã

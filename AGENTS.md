@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Use semantic global theme tokens and the shared theme toggle for all visual styling, so light and dark modes remain consistent across every route.
+- Use a shared FuturePage for planned areas with separate authenticated leaf routes; this keeps unavailable features honest and navigation consistent.
+- Derive visible content totals from curriculum exports rather than marketing constants so counts remain accurate as lessons change.

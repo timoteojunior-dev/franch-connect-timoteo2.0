@@ -49,7 +49,7 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --background: oklch(0.975 0.006 255);
   --foreground: oklch(0.22 0.035 260);
   --card: oklch(1 0 0);
@@ -130,7 +130,7 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
     transition: background-color .25s ease, color .25s ease;
   }
   :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
@@ -160,6 +160,12 @@
     box-shadow: var(--shadow-elevated);
     transform: translateY(-3px);
   }
+}
+
+@utility vocabulary-card {
+  perspective: 900px;
+  & > div:first-child { transition: transform .25s ease; transform-origin: left center; }
+  &:hover > div:first-child { transform: rotateY(-6deg); }
 }
 
 @utility card-glow-moss {
@@ -200,7 +206,19 @@
 
 @utility eyebrow {
   font-size: .75rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .1em; color: var(--terracotta);
+  letter-spacing: 0; color: var(--terracotta);
+}
+
+@layer base {
+  .tracking-tight, .tracking-wider, .tracking-widest { letter-spacing: 0; }
+  input, select, textarea { transition: border-color .2s, box-shadow .2s; }
+  input:focus, select:focus, textarea:focus { border-color: var(--ring); box-shadow: var(--shadow-glow-moss); }
+}
+
+@utility hero-photo {
+  color: var(--primary-foreground);
+  background-color: var(--foreground);
+  &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in oklab, var(--foreground) 90%, transparent), color-mix(in oklab, var(--foreground) 25%, transparent)); }
 }
 
 @utility mosaic-band {
