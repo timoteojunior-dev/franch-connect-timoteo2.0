@@ -12,3 +12,15 @@
 - Use semantic global theme tokens and the shared theme toggle for all visual styling, so light and dark modes remain consistent across every route.
 - Use a shared FuturePage for planned areas with separate authenticated leaf routes; this keeps unavailable features honest and navigation consistent.
 - Derive visible content totals from curriculum exports rather than marketing constants so counts remain accurate as lessons change.
+
+## Advanced development rules (user brief, Oct 2026)
+- Preserve finished features; improve incrementally in verifiable stages instead of rewriting working components — protects completed work.
+- Organize all content by CEFR levels (A1–C2); every lesson carries objectives, explanations, examples, practice, correction, feedback and assessment — pedagogical completeness.
+- Never certify an official proficiency level from a simple quiz; the diagnostic test only recommends where to start.
+- Wrong answers get pedagogical feedback and a chance to retry; rewards must reward learning, not just speed.
+- Roles (student, teacher, admin) each get their own areas with proper permissions and personal-data protection; roles live in protected tables, never user-editable metadata.
+- Client- and server-side validation; never expose secrets or present invented results as real data; respect copyright of exam materials.
+- Before declaring any module done: verify main flows, correct/incorrect/empty states, persistence, mobile and desktop navigation; fix and retest.
+- A feature is "complete" only when implemented, integrated and tested; name external dependencies explicitly instead of shipping visual prototypes.
+- After each stage, report: features built, content created, tests run and results, errors fixed, remaining limitations, recommended next step.
+- Keyboard navigation, adequate contrast, fast loading on slow connections, and clear controls for audio, animation and visual preferences.
