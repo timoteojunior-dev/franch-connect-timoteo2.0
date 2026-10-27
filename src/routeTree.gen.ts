@@ -25,6 +25,7 @@ import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedPesquisaRouteImport } from './routes/_authenticated/pesquisa'
 import { Route as AuthenticatedPraticarRouteImport } from './routes/_authenticated/praticar'
 import { Route as AuthenticatedPremiumRouteImport } from './routes/_authenticated/premium'
+import { Route as AuthenticatedRevisaoRouteImport } from './routes/_authenticated/revisao'
 import { Route as AuthenticatedTesteDeNivelRouteImport } from './routes/_authenticated/teste-de-nivel'
 import { Route as AuthenticatedVocabularioRouteImport } from './routes/_authenticated/vocabulario'
 import { Route as AuthenticatedAulaSlugRouteImport } from './routes/_authenticated/aula.$slug'
@@ -109,6 +110,11 @@ const AuthenticatedPremiumRoute = AuthenticatedPremiumRouteImport.update({
   path: '/premium',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedRevisaoRoute = AuthenticatedRevisaoRouteImport.update({
+  id: '/revisao',
+  path: '/revisao',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedTesteDeNivelRoute =
   AuthenticatedTesteDeNivelRouteImport.update({
     id: '/teste-de-nivel',
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/pesquisa': typeof AuthenticatedPesquisaRoute
   '/praticar': typeof AuthenticatedPraticarRoute
   '/premium': typeof AuthenticatedPremiumRoute
+  '/revisao': typeof AuthenticatedRevisaoRoute
   '/teste-de-nivel': typeof AuthenticatedTesteDeNivelRoute
   '/vocabulario': typeof AuthenticatedVocabularioRoute
   '/aula/$slug': typeof AuthenticatedAulaSlugRoute
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/pesquisa': typeof AuthenticatedPesquisaRoute
   '/praticar': typeof AuthenticatedPraticarRoute
   '/premium': typeof AuthenticatedPremiumRoute
+  '/revisao': typeof AuthenticatedRevisaoRoute
   '/teste-de-nivel': typeof AuthenticatedTesteDeNivelRoute
   '/vocabulario': typeof AuthenticatedVocabularioRoute
   '/': typeof AuthenticatedIndexRoute
@@ -184,6 +192,7 @@ export interface FileRoutesById {
   '/_authenticated/pesquisa': typeof AuthenticatedPesquisaRoute
   '/_authenticated/praticar': typeof AuthenticatedPraticarRoute
   '/_authenticated/premium': typeof AuthenticatedPremiumRoute
+  '/_authenticated/revisao': typeof AuthenticatedRevisaoRoute
   '/_authenticated/teste-de-nivel': typeof AuthenticatedTesteDeNivelRoute
   '/_authenticated/vocabulario': typeof AuthenticatedVocabularioRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
     | '/pesquisa'
     | '/praticar'
     | '/premium'
+    | '/revisao'
     | '/teste-de-nivel'
     | '/vocabulario'
     | '/aula/$slug'
@@ -226,6 +236,7 @@ export interface FileRouteTypes {
     | '/pesquisa'
     | '/praticar'
     | '/premium'
+    | '/revisao'
     | '/teste-de-nivel'
     | '/vocabulario'
     | '/'
@@ -247,6 +258,7 @@ export interface FileRouteTypes {
     | '/_authenticated/pesquisa'
     | '/_authenticated/praticar'
     | '/_authenticated/premium'
+    | '/_authenticated/revisao'
     | '/_authenticated/teste-de-nivel'
     | '/_authenticated/vocabulario'
     | '/_authenticated/'
@@ -373,6 +385,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPremiumRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/revisao': {
+      id: '/_authenticated/revisao'
+      path: '/revisao'
+      fullPath: '/revisao'
+      preLoaderRoute: typeof AuthenticatedRevisaoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/teste-de-nivel': {
       id: '/_authenticated/teste-de-nivel'
       path: '/teste-de-nivel'
@@ -410,6 +429,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPesquisaRoute: typeof AuthenticatedPesquisaRoute
   AuthenticatedPraticarRoute: typeof AuthenticatedPraticarRoute
   AuthenticatedPremiumRoute: typeof AuthenticatedPremiumRoute
+  AuthenticatedRevisaoRoute: typeof AuthenticatedRevisaoRoute
   AuthenticatedTesteDeNivelRoute: typeof AuthenticatedTesteDeNivelRoute
   AuthenticatedVocabularioRoute: typeof AuthenticatedVocabularioRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
@@ -429,6 +449,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPesquisaRoute: AuthenticatedPesquisaRoute,
   AuthenticatedPraticarRoute: AuthenticatedPraticarRoute,
   AuthenticatedPremiumRoute: AuthenticatedPremiumRoute,
+  AuthenticatedRevisaoRoute: AuthenticatedRevisaoRoute,
   AuthenticatedTesteDeNivelRoute: AuthenticatedTesteDeNivelRoute,
   AuthenticatedVocabularioRoute: AuthenticatedVocabularioRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
