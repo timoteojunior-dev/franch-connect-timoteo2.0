@@ -20,7 +20,7 @@ describe("gradeCard (revisão espaçada)", () => {
     expect(failed.reps).toBe(0);
     expect(failed.interval).toBe(0);
     expect(failed.lapses).toBe(1);
-    expect(failed.due).toBe(days(t, 1));
+    expect(failed.due).toBe(t);
     expect(failed.ease).toBeLessThan(again.ease);
   });
 
