@@ -37,8 +37,10 @@ function read(): Progress {
 function mergeSrs(a: Progress["srs"], b: Progress["srs"]): Progress["srs"] {
   const out: Progress["srs"] = { ...a };
   for (const k of Object.keys(b)) {
-    const x = a[k], y = b[k];
-    out[k] = !x ? y : !y ? x : y.reps > x.reps || (y.reps === x.reps && y.due > x.due) ? y : x;
+    const y = b[k];
+    if (!y) continue;
+    const x = a[k];
+    out[k] = !x || y.reps > x.reps || (y.reps === x.reps && y.due > x.due) ? y : x;
   }
   return out;
 }
