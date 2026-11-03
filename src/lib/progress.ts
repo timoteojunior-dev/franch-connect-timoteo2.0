@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import type { LevelId } from "@/content/curriculum";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
+import { gradeCard, type SrsCard } from "./srs";
 
 // Progress lives in localStorage; when signed in it is synced to the cloud.
 export type Progress = {
@@ -9,6 +10,7 @@ export type Progress = {
   xp: number;
   completedLessons: string[];
   savedWords: string[];
+  srs: Record<string, SrsCard>;
   mission: Record<string, boolean>;
   missionDate: string;
   streak: number;
@@ -20,7 +22,7 @@ export type Progress = {
 const KEY = "fplus-progress-v1";
 const today = () => new Date().toISOString().slice(0, 10);
 const empty: Progress = {
-  level: null, xp: 0, completedLessons: [], savedWords: [], mission: {},
+  level: null, xp: 0, completedLessons: [], savedWords: [], srs: {}, mission: {},
   missionDate: today(), streak: 0, lastStudy: "", answered: 0, correct: 0,
 };
 
@@ -32,6 +34,17 @@ function normalize(raw: Partial<Progress>): Progress {
 function read(): Progress {
   try { return normalize(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { return { ...empty }; }
 }
+function mergeSrs(a: Progress["srs"], b: Progress["srs"]): Progress["srs"] {
+  const out: Progress["srs"] = { ...a };
+  for (const k of Object.keys(b)) {
+    const y = b[k];
+    if (!y) continue;
+    const x = a[k];
+    out[k] = !x || y.reps > x.reps || (y.reps === x.reps && y.due > x.due) ? y : x;
+  }
+  return out;
+}
+
 function merge(a: Progress, b: Progress): Progress {
   const uniq = (x: string[], y: string[]) => Array.from(new Set([...x, ...y]));
   return {
@@ -39,6 +52,7 @@ function merge(a: Progress, b: Progress): Progress {
     xp: Math.max(a.xp, b.xp),
     completedLessons: uniq(a.completedLessons, b.completedLessons),
     savedWords: uniq(a.savedWords, b.savedWords),
+    srs: mergeSrs(a.srs, b.srs),
     mission: { ...a.mission, ...b.mission },
     missionDate: today(),
     streak: Math.max(a.streak, b.streak),
@@ -97,6 +111,7 @@ export function useProgress() {
     recordAnswer: (ok: boolean) => update((x) => ({ ...x, answered: x.answered + 1, correct: x.correct + (ok ? 1 : 0) })),
     completeLesson: (slug: string) => update((x) => x.completedLessons.includes(slug) ? x : touch({ ...x, completedLessons: [...x.completedLessons, slug], xp: x.xp + 30 })),
     toggleWord: (w: string) => update((x) => ({ ...x, savedWords: x.savedWords.includes(w) ? x.savedWords.filter((v) => v !== w) : [...x.savedWords, w] })),
+    reviewWord: (w: string, ok: boolean) => update((x) => touch({ ...x, srs: { ...x.srs, [w]: gradeCard(x.srs[w], ok) }, answered: x.answered + 1, correct: x.correct + (ok ? 1 : 0), xp: x.xp + (ok ? 5 : 0) })),
     toggleMission: (k: string) => update((x) => touch({ ...x, mission: { ...x.mission, [k]: !x.mission[k] }, xp: x.xp + (x.mission[k] ? -10 : 10) })),
     reset: () => update(() => ({ ...empty })),
   };

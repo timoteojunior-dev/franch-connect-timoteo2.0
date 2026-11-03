@@ -1,10 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Shell, PageHead } from "@/components/Shell";
 import { VOCAB } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
+import { dueSaved } from "@/lib/srs";
 import { Button } from "@/components/ui/button";
-import { Bookmark, Volume2, Check } from "lucide-react";
+import { Bookmark, Volume2, Check, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/vocabulario")({
@@ -25,7 +26,8 @@ function Vocab() {
   const cats = useMemo(() => ["Todas", ...new Set(VOCAB.map((v) => v.cat))], []);
   const [cat, setCat] = useState("Todas");
   const [q, setQ] = useState("");
-  const { p, toggleWord } = useProgress();
+  const { p, ready, toggleWord } = useProgress();
+  const dueCount = ready ? dueSaved(p.savedWords, p.srs).length : 0;
   const list = VOCAB.filter((v) => (cat === "Todas" || v.cat === cat) && (v.fr + v.pt).toLowerCase().includes(q.toLowerCase()));
 
   const speak = (t: string) => { const u = new SpeechSynthesisUtterance(t); u.lang = "fr-FR"; speechSynthesis.speak(u); };
@@ -35,8 +37,20 @@ function Vocab() {
       <PageHead eyebrow="Vocabulaire" title="Palavras que vais mesmo usar.">
         Guarda palavras no teu caderno ({p.savedWords.length} guardadas).
       </PageHead>
+      {p.savedWords.length > 0 && (
+        <Link to="/revisao" className="surface card-hover mt-5 flex items-center justify-between gap-4 border-t-2 border-t-terracotta p-5">
+          <div className="flex items-center gap-3">
+            <Layers className="size-5 shrink-0 text-terracotta" />
+            <div>
+              <div className="text-sm font-semibold">{dueCount > 0 ? `Tens ${dueCount} ${dueCount === 1 ? "palavra" : "palavras"} para rever hoje` : "Caderno em dia — sem revisões pendentes"}</div>
+              <div className="text-xs text-ink/50">Revisão espaçada: revê na altura certa para memorizar a longo prazo.</div>
+            </div>
+          </div>
+          <span className="btn-primary shrink-0 py-2 text-sm">{dueCount > 0 ? "Rever agora" : "Ver revisão"}</span>
+        </Link>
+      )}
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pesquisar em francês ou português…" aria-label="Pesquisar vocabulário"
-        className="w-full rounded-full bg-card px-5 py-3 text-sm ring-1 ring-line outline-none focus:ring-moss sm:max-w-md" />
+        className="mt-5 w-full rounded-full bg-card px-5 py-3 text-sm ring-1 ring-line outline-none focus:ring-moss sm:max-w-md" />
       <div className="mt-4 flex flex-wrap gap-2">
         {cats.map((c) => (
           <Button variant="ghost" key={c} onClick={() => setCat(c)} className={cn("rounded-full px-3 py-1.5 text-sm ring-1 ring-line", cat === c ? "bg-moss text-primary-foreground ring-moss" : "bg-card hover:bg-secondary")}>{c}</Button>

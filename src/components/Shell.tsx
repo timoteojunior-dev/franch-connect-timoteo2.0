@@ -24,6 +24,7 @@ const nav = [
   { to: "/aprender", label: "Percurso" },
   { to: "/gramatica", label: "Gramática" },
   { to: "/vocabulario", label: "Vocabulário" },
+  { to: "/revisao", label: "Revisão" },
   { to: "/exames", label: "Exames" },
   { to: "/pesquisa", label: "Pesquisar" },
 ] as const;
@@ -100,6 +101,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <Link to="/aprender" className="hover:text-ink/70">Percurso</Link>
               <Link to="/gramatica" className="hover:text-ink/70">Gramática</Link>
               <Link to="/vocabulario" className="hover:text-ink/70">Vocabulário</Link>
+              <Link to="/revisao" className="hover:text-ink/70">Revisão</Link>
               <Link to="/exames" className="hover:text-ink/70">Exames</Link>
               <Link to="/praticar" className="hover:text-ink/70">Praticar</Link>
             </div>

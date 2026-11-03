@@ -30,7 +30,9 @@ const shuffle = <T,>(a: T[]): T[] => {
   const x = [...a];
   for (let i = x.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [x[i], x[j]] = [x[j], x[i]];
+    const t = x[i]!;
+    x[i] = x[j]!;
+    x[j] = t;
   }
   return x;
 };
@@ -93,7 +95,7 @@ function Review() {
 
   const finish = () => {
     setMode("done");
-    if (!p.mission.srs) toggleMission("srs");
+    if (!p.mission["srs"]) toggleMission("srs");
     const total = Object.keys(firstTry).length;
     const first = Object.values(firstTry).filter(Boolean).length;
     toast.success(`Révision terminée ! ${first} de ${total} palavras de primeira. +XP`);

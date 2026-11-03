@@ -2,8 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/Shell";
 import { A1_LESSONS, LEVELS } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
+import { dueSaved } from "@/lib/srs";
 import { StudentProfile } from "@/components/StudentProfile";
-import { Flame, Star, BookOpen, Target, Zap } from "lucide-react";
+import { Flame, Star, BookOpen, Target, Zap, Repeat } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/painel")({
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/_authenticated/painel")({
 
 const MISSION = [
   { k: "vocab", t: "Aprender 10 palavras", to: "/vocabulario", icon: BookOpen },
+  { k: "srs", t: "Rever palavras guardadas", to: "/revisao", icon: Repeat },
   { k: "gram", t: "Estudar uma regra gramatical", to: "/gramatica", icon: Star },
   { k: "read", t: "Fazer uma leitura", to: "/praticar", icon: Target },
   { k: "ex", t: "Resolver exercícios", to: "/aprender", icon: Zap },
@@ -48,6 +50,7 @@ function Dashboard() {
   const nextLesson = A1_LESSONS.find((l) => !p.completedLessons.includes(l.slug));
   const missionDone = MISSION.filter((m) => p.mission[m.k]).length;
   const acc = p.answered ? Math.round((p.correct / p.answered) * 100) : null;
+  const dueWords = ready ? dueSaved(p.savedWords, p.srs).length : 0;
 
   if (!ready) return <Shell><div className="h-96 animate-pulse rounded-2xl bg-line/40" /></Shell>;
 
@@ -130,6 +133,11 @@ function Dashboard() {
                 <Link to="/praticar" className="rounded-md border border-line p-4 transition-colors hover:bg-secondary">
                   <div className="text-sm font-semibold">La journée de Célia</div><div className="mt-0.5 text-xs text-ink/45">Leitura · A1 · 3 min</div>
                 </Link>
+                {dueWords > 0 && (
+                  <Link to="/revisao" className="rounded-md border border-line p-4 transition-colors hover:bg-secondary">
+                    <div className="text-sm font-semibold">Révision · {dueWords} palavras</div><div className="mt-0.5 text-xs text-ink/45">Revisão espaçada · hoje</div>
+                  </Link>
+                )}
               </div>
             </div>
           </div>
