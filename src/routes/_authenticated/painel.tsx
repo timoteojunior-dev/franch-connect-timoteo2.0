@@ -3,6 +3,7 @@ import { Shell } from "@/components/Shell";
 import { A1_LESSONS, LEVELS } from "@/content/curriculum";
 import { useProgress } from "@/lib/progress";
 import { dueSaved } from "@/lib/srs";
+import { useRoles } from "@/lib/roles";
 import { StudentProfile } from "@/components/StudentProfile";
 import { Flame, Star, BookOpen, Target, Zap, Repeat } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -51,6 +52,7 @@ function Dashboard() {
   const missionDone = MISSION.filter((m) => p.mission[m.k]).length;
   const acc = p.answered ? Math.round((p.correct / p.answered) * 100) : null;
   const dueWords = ready ? dueSaved(p.savedWords, p.srs).length : 0;
+  const { teacherStatus, isAdmin } = useRoles();
 
   if (!ready) return <Shell><div className="h-96 animate-pulse rounded-2xl bg-line/40" /></Shell>;
 
@@ -62,6 +64,14 @@ function Dashboard() {
           <h1 className="mt-2 font-display text-3xl font-bold tracking-tight">Bonjour ! 👋</h1>
           <p className="mt-2 text-sm text-ink/50">{synced ? "✓ O teu progresso está guardado online." : <>O teu progresso fica só neste dispositivo. <Link to="/auth" className="text-moss underline">Entra ou cria conta</Link> para o guardar online.</>}</p>
         </div>
+
+        {teacherStatus && teacherStatus !== "approved" && (
+          <div className={`mb-6 rounded-lg border p-4 text-sm ${teacherStatus === "pending" ? "border-sun/40 bg-sun/10" : "border-destructive/30 bg-destructive/10"}`}>
+            {teacherStatus === "pending" ? "A tua candidatura de professor está em análise. Serás activado como professor depois da aprovação de um administrador." : "A tua candidatura de professor não foi aprovada. Continuas com acesso de estudante."}
+          </div>
+        )}
+        {teacherStatus === "approved" && <div className="mb-6 rounded-lg border border-leaf/30 bg-leaf/10 p-4 text-sm">✓ Conta de professor aprovada. O painel do professor é a próxima etapa em construção.</div>}
+        {isAdmin && <Link to="/admin/professores" className="mb-6 block rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm font-semibold text-primary hover:bg-primary/10">Administração → candidaturas de professores</Link>}
 
         {/* Stats row */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 mb-6">
