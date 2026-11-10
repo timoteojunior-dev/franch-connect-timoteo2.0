@@ -14,24 +14,108 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          details: Json
+          id: string
+          target_id: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          details?: Json
+          id?: string
+          target_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          details?: Json
+          id?: string
+          target_id?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           academic_level: string | null
+          country: string | null
           created_at: string
           display_name: string | null
+          french_level: string | null
           id: string
+          preferred_language: string | null
         }
         Insert: {
           academic_level?: string | null
+          country?: string | null
           created_at?: string
           display_name?: string | null
+          french_level?: string | null
           id: string
+          preferred_language?: string | null
         }
         Update: {
           academic_level?: string | null
+          country?: string | null
           created_at?: string
           display_name?: string | null
+          french_level?: string | null
           id?: string
+          preferred_language?: string | null
+        }
+        Relationships: []
+      }
+      teacher_applications: {
+        Row: {
+          bio: string
+          country: string
+          created_at: string
+          experience: string
+          full_name: string
+          institution: string
+          qualifications: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          specialization: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          bio?: string
+          country?: string
+          created_at?: string
+          experience?: string
+          full_name: string
+          institution?: string
+          qualifications?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          specialization?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          bio?: string
+          country?: string
+          created_at?: string
+          experience?: string
+          full_name?: string
+          institution?: string
+          qualifications?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          specialization?: string
+          status?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -53,15 +137,46 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      review_teacher_application: {
+        Args: { _approve: boolean; _note?: string; _user_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "teacher" | "student"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -188,6 +303,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "teacher", "student"],
+    },
   },
 } as const

@@ -28,6 +28,7 @@ import { Route as AuthenticatedPremiumRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedRevisaoRouteImport } from './routes/_authenticated/revisao'
 import { Route as AuthenticatedTesteDeNivelRouteImport } from './routes/_authenticated/teste-de-nivel'
 import { Route as AuthenticatedVocabularioRouteImport } from './routes/_authenticated/vocabulario'
+import { Route as AuthenticatedAdminProfessoresRouteImport } from './routes/_authenticated/admin.professores'
 import { Route as AuthenticatedAulaSlugRouteImport } from './routes/_authenticated/aula.$slug'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -127,6 +128,12 @@ const AuthenticatedVocabularioRoute =
     path: '/vocabulario',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminProfessoresRoute =
+  AuthenticatedAdminProfessoresRouteImport.update({
+    id: '/admin/professores',
+    path: '/admin/professores',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAulaSlugRoute = AuthenticatedAulaSlugRouteImport.update({
   id: '/aula/$slug',
   path: '/aula/$slug',
@@ -152,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/revisao': typeof AuthenticatedRevisaoRoute
   '/teste-de-nivel': typeof AuthenticatedTesteDeNivelRoute
   '/vocabulario': typeof AuthenticatedVocabularioRoute
+  '/admin/professores': typeof AuthenticatedAdminProfessoresRoute
   '/aula/$slug': typeof AuthenticatedAulaSlugRoute
 }
 export interface FileRoutesByTo {
@@ -173,6 +181,7 @@ export interface FileRoutesByTo {
   '/teste-de-nivel': typeof AuthenticatedTesteDeNivelRoute
   '/vocabulario': typeof AuthenticatedVocabularioRoute
   '/': typeof AuthenticatedIndexRoute
+  '/admin/professores': typeof AuthenticatedAdminProfessoresRoute
   '/aula/$slug': typeof AuthenticatedAulaSlugRoute
 }
 export interface FileRoutesById {
@@ -196,6 +205,7 @@ export interface FileRoutesById {
   '/_authenticated/teste-de-nivel': typeof AuthenticatedTesteDeNivelRoute
   '/_authenticated/vocabulario': typeof AuthenticatedVocabularioRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/admin/professores': typeof AuthenticatedAdminProfessoresRoute
   '/_authenticated/aula/$slug': typeof AuthenticatedAulaSlugRoute
 }
 export interface FileRouteTypes {
@@ -219,6 +229,7 @@ export interface FileRouteTypes {
     | '/revisao'
     | '/teste-de-nivel'
     | '/vocabulario'
+    | '/admin/professores'
     | '/aula/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -240,6 +251,7 @@ export interface FileRouteTypes {
     | '/teste-de-nivel'
     | '/vocabulario'
     | '/'
+    | '/admin/professores'
     | '/aula/$slug'
   id:
     | '__root__'
@@ -262,6 +274,7 @@ export interface FileRouteTypes {
     | '/_authenticated/teste-de-nivel'
     | '/_authenticated/vocabulario'
     | '/_authenticated/'
+    | '/_authenticated/admin/professores'
     | '/_authenticated/aula/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -406,6 +419,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVocabularioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/professores': {
+      id: '/_authenticated/admin/professores'
+      path: '/admin/professores'
+      fullPath: '/admin/professores'
+      preLoaderRoute: typeof AuthenticatedAdminProfessoresRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/aula/$slug': {
       id: '/_authenticated/aula/$slug'
       path: '/aula/$slug'
@@ -433,6 +453,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedTesteDeNivelRoute: typeof AuthenticatedTesteDeNivelRoute
   AuthenticatedVocabularioRoute: typeof AuthenticatedVocabularioRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedAdminProfessoresRoute: typeof AuthenticatedAdminProfessoresRoute
   AuthenticatedAulaSlugRoute: typeof AuthenticatedAulaSlugRoute
 }
 
@@ -453,6 +474,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedTesteDeNivelRoute: AuthenticatedTesteDeNivelRoute,
   AuthenticatedVocabularioRoute: AuthenticatedVocabularioRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedAdminProfessoresRoute: AuthenticatedAdminProfessoresRoute,
   AuthenticatedAulaSlugRoute: AuthenticatedAulaSlugRoute,
 }
 

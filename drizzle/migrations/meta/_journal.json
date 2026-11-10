@@ -15,6 +15,13 @@
       "when": 1790943942288,
       "tag": "0001_academic_level",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794312530335,
+      "tag": "0002_roles_and_teacher_applications",
+      "breakpoints": true
     }
   ]
 }
