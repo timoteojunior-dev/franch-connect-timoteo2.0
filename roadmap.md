@@ -12,6 +12,10 @@
 - [x] Listening básico, pesquisa global
 - [x] Perfil essencial com nome e nível académico
 
+## Etapa atual
+- [x] Revisão espaçada de vocabulário (página Revisão, painel, vocabulário, missão)
+- [ ] Novo brief de redesign (paleta azul/marfim, registo estudante/professor, painéis professor/admin, segurança) — aguarda decisões do utilizador (conflita com escolhas anteriores)
+
 ## Fases 2–4
 - Exames nacionais/admissão, simulados, biblioteca, A2/B1, Professeur IA, speaking, DELF/DALF
 

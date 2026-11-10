@@ -135,7 +135,7 @@ function Review() {
           <div className="surface border-t-2 border-t-moss p-6">
             <div className="flex items-center gap-2 text-sm font-semibold text-moss"><RotateCcw className="size-4" /> Prática livre</div>
             <p className="mt-3 text-sm text-ink/60">Uma ronda com {Math.min(VOCAB.length, MAX_SESSION)} palavras de todo o vocabulário A1, com ou sem caderno.</p>
-            <Button onClick={() => begin(true)} className="btn-ghost mt-5 ring-1 ring-moss/30 text-moss">Praticar todas as palavras A1</Button>
+            <button onClick={() => begin(true)} className="btn-ghost mt-5 ring-1 ring-moss/30 text-moss">Praticar todas as palavras A1</button>
           </div>
         </div>
       </Shell>
@@ -152,7 +152,7 @@ function Review() {
           <p className="mt-2 text-sm text-ink/60">{first} de {total} palavras de primeira tentativa. As outras voltam amanhã — é assim que a memória fica forte.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link to="/painel" className="btn-primary">Ver o meu painel</Link>
-            <Button onClick={() => setMode("intro")} className="btn-ghost ring-1 ring-line">Rever mais</Button>
+            <button onClick={() => setMode("intro")} className="btn-ghost ring-1 ring-line">Rever mais</button>
           </div>
         </div>
       </Shell>
