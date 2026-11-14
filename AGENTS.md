@@ -24,3 +24,7 @@
 - A feature is "complete" only when implemented, integrated and tested; name external dependencies explicitly instead of shipping visual prototypes.
 - After each stage, report: features built, content created, tests run and results, errors fixed, remaining limitations, recommended next step.
 - Keyboard navigation, adequate contrast, fast loading on slow connections, and clear controls for audio, animation and visual preferences.
+- Store privileged roles in `public.user_roles`; promote or revoke roles only through security-definer database functions that verify the caller, so client-side edits cannot escalate privileges.
+- Keep `/admin` in the authenticated route tree and authorize it through a database-verified Super Administrator role; RLS and privileged RPC checks protect data/actions even when a URL is called directly.
+- Separate account setup, application review, role changes, suspensions, and payment authorization into database-enforced RPCs; route guards are UX only and must never be the sole authorization boundary.
+- The platform owner's identity must come from verified account data, and a protected owner role must not be assignable or removable through public signup metadata.
