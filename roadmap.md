@@ -14,7 +14,10 @@
 
 ## Etapa atual
 - [x] Revisão espaçada de vocabulário (página Revisão, painel, vocabulário, missão)
-- [ ] Novo brief de redesign (paleta azul/marfim, registo estudante/professor, painéis professor/admin, segurança) — aguarda decisões do utilizador (conflita com escolhas anteriores)
+- [ ] Implementar registo de estudante/professor, confirmação de email e aprovação de professores
+- [ ] Implementar perfis Estudante, Professor, Administrador e Super Administrador com permissões protegidas
+- [ ] Criar área /admin exclusiva para Super Administrador e gestão segura de administradores
+- [ ] Preservar identidade visual existente; sem novo redesign nesta etapa
 
 ## Fases 2–4
 - Exames nacionais/admissão, simulados, biblioteca, A2/B1, Professeur IA, speaking, DELF/DALF
