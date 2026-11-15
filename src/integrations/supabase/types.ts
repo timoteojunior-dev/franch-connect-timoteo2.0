@@ -170,13 +170,26 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_platform_admin: { Args: { _user_id: string }; Returns: boolean }
+      manage_platform_admin: {
+        Args: { _grant: boolean; _user_id: string }
+        Returns: undefined
+      }
+      manage_secondary_role: {
+        Args: {
+          _grant: boolean
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
       review_teacher_application: {
         Args: { _approve: boolean; _note?: string; _user_id: string }
         Returns: undefined
       }
     }
     Enums: {
-      app_role: "admin" | "teacher" | "student"
+      app_role: "admin" | "teacher" | "student" | "super_admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -304,7 +317,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "teacher", "student"],
+      app_role: ["admin", "teacher", "student", "super_admin"],
     },
   },
 } as const
