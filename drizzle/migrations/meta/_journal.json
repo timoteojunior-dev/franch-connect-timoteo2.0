@@ -29,6 +29,13 @@
       "when": 1794781178320,
       "tag": "0003_add_super_admin_role",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794781208605,
+      "tag": "0004_secure_super_admin_permissions",
+      "breakpoints": true
     }
   ]
 }
