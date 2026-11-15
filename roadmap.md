@@ -22,6 +22,12 @@
 ## Fases 2–4
 - Exames nacionais/admissão, simulados, biblioteca, A2/B1, Professeur IA, speaking, DELF/DALF
 
+## Fase de painéis baseada na referência enviada
+- [ ] Aplicar a organização da referência aos painéis existentes, mantendo a identidade e a aplicação atuais
+- [ ] Disponibilizar áreas de estudante, professor aprovado e Super Administrador com navegação por perfil
+- [ ] Usar apenas progresso e informações reais; identificar áreas ainda indisponíveis sem criar estatísticas fictícias
+- [ ] Verificar acessos, navegação, temas claro/escuro e ecrãs móveis e desktop
+
 ## Redesign premium aprovado
 - [x] Polir tema, navegação e acesso
 - [x] Renovar início, painel e páginas de estudo
