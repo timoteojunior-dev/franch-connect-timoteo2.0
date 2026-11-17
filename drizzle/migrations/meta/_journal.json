@@ -36,6 +36,13 @@
       "when": 1794781208605,
       "tag": "0004_secure_super_admin_permissions",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794919075251,
+      "tag": "0005_add_private_profile_photos",
+      "breakpoints": true
     }
   ]
 }

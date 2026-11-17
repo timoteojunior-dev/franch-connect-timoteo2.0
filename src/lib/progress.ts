@@ -20,6 +20,7 @@ export type Progress = {
 };
 
 const KEY = "fplus-progress-v1";
+const storageKey = (userId: string | null) => userId ? `${KEY}:${userId}` : `${KEY}:guest`;
 const today = () => new Date().toISOString().slice(0, 10);
 const empty: Progress = {
   level: null, xp: 0, completedLessons: [], savedWords: [], srs: {}, mission: {},
@@ -31,8 +32,20 @@ function normalize(raw: Partial<Progress>): Progress {
   if (p.missionDate !== today()) { p.mission = {}; p.missionDate = today(); }
   return p;
 }
-function read(): Progress {
-  try { return normalize(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { return { ...empty }; }
+function read(userId: string | null): Progress {
+  try {
+    const saved = localStorage.getItem(storageKey(userId));
+    if (saved) return normalize(JSON.parse(saved));
+    if (userId) {
+      const legacy = localStorage.getItem(KEY);
+      if (legacy) {
+        localStorage.setItem(storageKey(userId), legacy);
+        localStorage.removeItem(KEY);
+        return normalize(JSON.parse(legacy));
+      }
+    }
+    return normalize({});
+  } catch { return { ...empty }; }
 }
 function mergeSrs(a: Progress["srs"], b: Progress["srs"]): Progress["srs"] {
   const out: Progress["srs"] = { ...a };
@@ -71,15 +84,18 @@ export function useProgress() {
   const [ready, setReady] = useState(false);
   const [synced, setSynced] = useState(false);
   const userRef = useRef<string | null>(null);
+  const syncVersion = useRef(0);
 
   useEffect(() => {
-    setP(read()); setReady(true);
+    setP(read(null)); setReady(true);
     const sync = async (uid: string | null) => {
       userRef.current = uid;
-      if (!uid) { setSynced(false); return; }
+      const version = ++syncVersion.current;
+      if (!uid) { setP(read(null)); setSynced(false); return; }
       const { data } = await supabase.from("user_progress").select("data").eq("user_id", uid).maybeSingle();
-      const merged = merge(read(), normalize((data?.data as Partial<Progress>) ?? {}));
-      localStorage.setItem(KEY, JSON.stringify(merged));
+      if (version !== syncVersion.current) return;
+      const merged = merge(read(uid), normalize((data?.data as Partial<Progress>) ?? {}));
+      localStorage.setItem(storageKey(uid), JSON.stringify(merged));
       setP(merged); setSynced(true);
       await pushCloud(uid, merged);
     };
@@ -91,10 +107,11 @@ export function useProgress() {
   }, []);
 
   const update = useCallback((fn: (p: Progress) => Progress) => {
-    const next = fn(read());
-    localStorage.setItem(KEY, JSON.stringify(next));
+    const userId = userRef.current;
+    const next = fn(read(userId));
+    localStorage.setItem(storageKey(userId), JSON.stringify(next));
     setP(next);
-    if (userRef.current) void pushCloud(userRef.current, next);
+    if (userId) void pushCloud(userId, next);
   }, []);
 
   const touch = (x: Progress): Progress => {
@@ -117,4 +134,8 @@ export function useProgress() {
   };
 }
 
-export function clearLocalProgress() { localStorage.removeItem(KEY); }
+export function clearLocalProgress(userId: string | null = null) {
+  localStorage.removeItem(KEY);
+  localStorage.removeItem(storageKey(null));
+  if (userId) localStorage.removeItem(storageKey(userId));
+}

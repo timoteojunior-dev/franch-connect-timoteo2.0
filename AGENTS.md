@@ -28,3 +28,4 @@
 - Keep `/admin` in the authenticated route tree and authorize it through a database-verified Super Administrator role; RLS and privileged RPC checks protect data/actions even when a URL is called directly.
 - Separate account setup, application review, role changes, suspensions, and payment authorization into database-enforced RPCs; route guards are UX only and must never be the sole authorization boundary.
 - The platform owner's identity must come from verified account data, and a protected owner role must not be assignable or removable through public signup metadata.
+- Keep account-specific browser progress namespaced by authenticated user ID and store profile photos in private, owner-scoped storage to prevent cross-account leakage.

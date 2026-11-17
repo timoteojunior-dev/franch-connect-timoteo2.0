@@ -15,6 +15,7 @@
 ## Etapa atual
 - [x] Revisão espaçada de vocabulário (página Revisão, painel, vocabulário, missão)
 - [x] Implementar registo de estudante/professor, confirmação de email e aprovação de professores
+- [ ] Prioridade retomada: fotografias privadas por conta e terminar sessão com alternância segura de utilizadores
 - [ ] Implementar perfis Estudante, Professor, Administrador e Super Administrador com permissões protegidas
 - [ ] Criar área /admin exclusiva para Super Administrador e gestão segura de administradores
 - [ ] Preservar identidade visual existente; sem novo redesign nesta etapa

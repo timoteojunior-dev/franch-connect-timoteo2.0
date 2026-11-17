@@ -44,6 +44,7 @@ export type Database = {
       profiles: {
         Row: {
           academic_level: string | null
+          avatar_path: string | null
           country: string | null
           created_at: string
           display_name: string | null
@@ -53,6 +54,7 @@ export type Database = {
         }
         Insert: {
           academic_level?: string | null
+          avatar_path?: string | null
           country?: string | null
           created_at?: string
           display_name?: string | null
@@ -62,6 +64,7 @@ export type Database = {
         }
         Update: {
           academic_level?: string | null
+          avatar_path?: string | null
           country?: string | null
           created_at?: string
           display_name?: string | null
