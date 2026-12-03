@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/lib/auth";
 import { ACADEMIC_LEVELS } from "@/lib/academic-levels";
+import { ProfilePhotoEditor } from "@/components/profile-avatar";
+import { SignOutControl } from "@/components/sign-out";
 
 export function StudentProfile() {
   const { user, ready } = useUser();
@@ -36,6 +38,8 @@ export function StudentProfile() {
   if (loading) return <div className="h-40 animate-pulse rounded-lg bg-muted" />;
 
   return (
+    <div className="space-y-4">
+    <ProfilePhotoEditor />
     <form onSubmit={save} className="surface p-6">
       <div className="mb-5">
         <div className="eyebrow">O teu perfil</div>
@@ -57,5 +61,10 @@ export function StudentProfile() {
       <div className="mt-4 text-sm text-muted-foreground">Email: {user?.email}</div>
       <Button type="submit" disabled={saving} className="mt-5">{saving ? "A guardar…" : "Guardar alterações"}</Button>
     </form>
+    <div className="surface flex flex-wrap items-center justify-between gap-3 p-4">
+      <div><h2 className="font-semibold">Acesso à conta</h2><p className="mt-1 text-sm text-muted-foreground">Termina sessão para entrar com outra conta.</p></div>
+      <SignOutControl />
+    </div>
+    </div>
   );
 }
