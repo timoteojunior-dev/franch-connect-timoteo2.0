@@ -16,12 +16,13 @@ import { useUser } from "@/lib/auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { detectProfilePhotoType, isAllowedProfilePhoto, MAX_PROFILE_PHOTO_BYTES } from "@/lib/profile-photo-validation";
 
 const BUCKET = "profile-photos";
-const PHOTO_LIMIT = 5 * 1024 * 1024;
 const PHOTO_REFRESH_MS = 45 * 60 * 1000;
 
 type ProfileAvatarState = {
+  userId: string | null;
   name: string;
   photoUrl: string | null;
   refresh: () => Promise<void>;
@@ -31,21 +32,24 @@ const ProfileAvatarContext = createContext<ProfileAvatarState | null>(null);
 
 function initials(name: string) {
   const words = name.trim().split(/\s+/).filter(Boolean);
-  return words.slice(0, 2).map((word) => word[0]?.toLocaleUpperCase() ?? "").join("") || "FC";
+  return words.slice(0, 2).map((word) => word[0]?.toLocaleUpperCase() ?? "").join("");
 }
 
 export function ProfilePhotoProvider({ children }: { children: ReactNode }) {
   const { user } = useUser();
+  const [userId, setUserId] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [revision, setRevision] = useState(0);
 
   const refresh = useCallback(async () => {
     if (!user) {
+      setUserId(null);
       setName("");
       setPhotoUrl(null);
       return;
     }
+    setUserId(user.id);
     const { data, error } = await supabase
       .from("profiles")
       .select("display_name, avatar_path")
@@ -68,10 +72,14 @@ export function ProfilePhotoProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let alive = true;
     if (!user) {
+      setUserId(null);
       setName("");
       setPhotoUrl(null);
       return;
     }
+    setUserId(user.id);
+    setPhotoUrl(null);
+    setName(user.user_metadata["display_name"] || user.user_metadata["full_name"] || user.email?.split("@")[0] || "Estudante");
     const load = async () => {
       const { data, error } = await supabase
         .from("profiles")
@@ -100,14 +108,16 @@ export function ProfilePhotoProvider({ children }: { children: ReactNode }) {
     };
   }, [user, revision]);
 
-  const value = useMemo(() => ({ name, photoUrl, refresh }), [name, photoUrl, refresh]);
+  const value = useMemo(() => ({ userId, name, photoUrl, refresh }), [userId, name, photoUrl, refresh]);
   return <ProfileAvatarContext.Provider value={value}>{children}</ProfileAvatarContext.Provider>;
 }
 
-function useProfileAvatar() {
+export function useProfileAvatar() {
   const context = useContext(ProfileAvatarContext);
   if (!context) throw new Error("ProfilePhotoProvider is required");
-  return context;
+  const { user } = useUser();
+  const sameAccount = context.userId !== null && context.userId === user?.id;
+  return { ...context, name: sameAccount ? context.name : "", photoUrl: sameAccount ? context.photoUrl : null };
 }
 
 export function ProfileAvatar({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
@@ -116,16 +126,9 @@ export function ProfileAvatar({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   return (
     <Avatar className={`${sizeClass} shrink-0 ring-2 ring-background`}>
       <AvatarImage src={photoUrl ?? undefined} alt={name ? `Fotografia de ${name}` : "Fotografia de perfil"} />
-      <AvatarFallback className="bg-primary/10 text-primary"><UserRound className="size-1/2" /></AvatarFallback>
+      <AvatarFallback className="bg-primary/10 text-sm font-semibold text-primary">{initials(name) || <UserRound className="size-1/2" />}</AvatarFallback>
     </Avatar>
   );
-}
-
-function sniffImageType(bytes: Uint8Array): "image/jpeg" | "image/png" | "image/webp" | null {
-  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg";
-  if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 && bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a) return "image/png";
-  if (bytes.length >= 12 && String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" && String.fromCharCode(...bytes.slice(8, 12)) === "WEBP") return "image/webp";
-  return null;
 }
 
 export function ProfilePhotoEditor() {
@@ -147,12 +150,12 @@ export function ProfilePhotoEditor() {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = "";
     if (!file) return;
-    if (file.size > PHOTO_LIMIT) {
+    if (file.size > MAX_PROFILE_PHOTO_BYTES) {
       toast.error("A fotografia deve ter no máximo 5 MB.");
       return;
     }
-    const realType = sniffImageType(new Uint8Array(await file.slice(0, 12).arrayBuffer()));
-    if (!realType || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    if (!detectProfilePhotoType(bytes) || !isAllowedProfilePhoto(file, bytes)) {
       toast.error("Escolhe uma fotografia JPG, PNG ou WebP válida.");
       return;
     }
@@ -247,7 +250,7 @@ export function ProfilePhotoEditor() {
       </div>
       <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(event) => void chooseFile(event)} />
       <input ref={cameraInput} type="file" accept="image/*" capture="user" className="sr-only" onChange={(event) => void chooseFile(event)} />
-      <Dialog open={open} onOpenChange={(next) => { if (!busy) setOpen(next); }}>
+      <Dialog open={open} onOpenChange={(next) => { if (!busy) { setOpen(next); if (!next) setSelected(null); } }}>
         <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Ajustar fotografia</DialogTitle>
@@ -263,7 +266,7 @@ export function ProfilePhotoEditor() {
             <input type="range" min="0" max="100" step="1" value={focus} onChange={(event) => setFocus(Number(event.target.value))} aria-label="Ajustar enquadramento vertical" />
           </label>
           <DialogFooter>
-            <Button type="button" variant="outline" disabled={busy} onClick={() => setOpen(false)}>Cancelar</Button>
+            <Button type="button" variant="outline" disabled={busy} onClick={() => { setOpen(false); setSelected(null); }}>Cancelar</Button>
             <Button type="button" disabled={busy || !selected} onClick={() => void savePhoto()}><Upload />{busy ? "A guardar…" : "Guardar fotografia"}</Button>
           </DialogFooter>
         </DialogContent>

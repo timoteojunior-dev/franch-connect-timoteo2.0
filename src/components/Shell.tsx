@@ -1,15 +1,16 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useUser } from "@/lib/auth";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
-import { CircleUserRound, GraduationCap, House, LibraryBig, PencilLine, Menu } from "lucide-react";
+import { CircleUserRound, GraduationCap, House, LibraryBig, LogOut, PencilLine, Menu } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { ProfileAvatar } from "@/components/profile-avatar";
+import { ProfileAvatar, useProfileAvatar } from "@/components/profile-avatar";
 import { SignOutDialog } from "@/components/sign-out";
 
 function AccountButton() {
   const { user, ready } = useUser();
+  const { name } = useProfileAvatar();
   const [logoutOpen, setLogoutOpen] = useState(false);
   if (!ready) return null;
   if (!user) return <Link to="/auth" className="btn-ghost py-2 text-sm">Entrar</Link>;
@@ -23,13 +24,13 @@ function AccountButton() {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-64">
           <DropdownMenuLabel className="grid gap-1 font-normal">
-            <span className="truncate font-semibold text-foreground">{user.user_metadata["display_name"] || user.user_metadata["full_name"] || user.email?.split("@")[0] || "A tua conta"}</span>
+            <span className="truncate font-semibold text-foreground">{name || "A tua conta"}</span>
             <span className="truncate text-xs text-muted-foreground">{user.email}</span>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild><Link to="/painel" className="cursor-pointer"><CircleUserRound className="size-4" />O meu perfil</Link></DropdownMenuItem>
           <DropdownMenuItem onSelect={(event) => { event.preventDefault(); setLogoutOpen(true); }} className="cursor-pointer text-destructive focus:text-destructive">
-            <span className="inline-flex items-center gap-2"><span aria-hidden>↪</span>Terminar sessão</span>
+            <span className="inline-flex items-center gap-2"><LogOut className="size-4" />Terminar sessão</span>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

@@ -18,13 +18,13 @@ function useSessionSignOut() {
   async function signOut() {
     if (busy) return false;
     setBusy(true);
+    await queryClient.cancelQueries();
     const { error } = await supabase.auth.signOut();
     if (error) {
       toast.error("Não foi possível terminar a sessão. Tenta novamente.");
       setBusy(false);
       return false;
     }
-    await queryClient.cancelQueries();
     queryClient.clear();
     clearLocalProgress(user?.id ?? null);
     toast.success("A sua sessão foi terminada com sucesso.");

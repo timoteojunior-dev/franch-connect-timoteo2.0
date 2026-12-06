@@ -20,6 +20,11 @@
 - [ ] Criar área /admin exclusiva para Super Administrador e gestão segura de administradores
 - [ ] Preservar identidade visual existente; sem novo redesign nesta etapa
 
+## Painéis com base na referência enviada (em espera)
+- [ ] Aplicar a organização da referência aos painéis existentes sem criar outra aplicação
+- [ ] Disponibilizar áreas por perfil usando permissões protegidas e dados reais
+- [ ] Verificar navegação, tema claro/escuro e ecrãs móveis e desktop
+
 ## Fases 2–4
 - Exames nacionais/admissão, simulados, biblioteca, A2/B1, Professeur IA, speaking, DELF/DALF
 

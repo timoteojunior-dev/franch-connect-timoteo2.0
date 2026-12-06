@@ -76,7 +76,7 @@ function merge(a: Progress, b: Progress): Progress {
 }
 
 async function pushCloud(userId: string, p: Progress) {
-  await supabase.from("user_progress").upsert({ user_id: userId, data: p as unknown as Json, updated_at: new Date().toISOString() });
+  await supabase.from("user_progress").upsert({ user_id: userId, data: p as unknown as NonNullable<Json>, updated_at: new Date().toISOString() });
 }
 
 export function useProgress() {

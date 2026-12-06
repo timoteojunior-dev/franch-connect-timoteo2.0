@@ -36,7 +36,8 @@ function TeacherApplications() {
   useEffect(() => { if (isAdmin) void load(); }, [isAdmin, load]);
 
   async function review(id: string, approve: boolean) {
-    const { error } = await supabase.rpc("review_teacher_application", { _user_id: id, _approve: approve, _note: notes[id] || undefined });
+    const note = notes[id]?.trim();
+    const { error } = await supabase.rpc("review_teacher_application", { _user_id: id, _approve: approve, ...(note ? { _note: note } : {}) });
     if (error) toast.error("Operação recusada."); else { toast.success(approve ? "Professor aprovado." : "Candidatura rejeitada."); void load(); }
   }
 

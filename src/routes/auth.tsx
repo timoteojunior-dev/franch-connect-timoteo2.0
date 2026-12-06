@@ -51,7 +51,7 @@ function AuthPage() {
     if (error) toast.error("Aguarda um pouco antes de pedir outro email."); else toast.success("Enviámos um novo link de confirmação.");
   }
 
-  async function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent): Promise<void> {
     e.preventDefault();
     const email = f.email.trim().toLowerCase();
     if (mode === "forgot") {
@@ -72,17 +72,17 @@ function AuthPage() {
       return;
     }
     // Sign-up (student or teacher)
-    if (f.name.trim().length < 2) return toast.error("Escreve o teu nome completo.");
-    if (!isStrongPassword(f.pw)) return toast.error("Cria uma palavra-passe mais forte.");
-    if (f.pw !== f.confirm) return toast.error("As palavras-passe não coincidem.");
-    if (!f.terms) return toast.error("Aceita os termos e a política de privacidade.");
-    if (mode === "teacher" && (!f.spec.trim() || !f.qual.trim() || f.bio.trim().length < 30)) return toast.error("Preenche especialização, qualificações e uma apresentação (mín. 30 caracteres).");
+    if (f.name.trim().length < 2) { toast.error("Escreve o teu nome completo."); return; }
+    if (!isStrongPassword(f.pw)) { toast.error("Cria uma palavra-passe mais forte."); return; }
+    if (f.pw !== f.confirm) { toast.error("As palavras-passe não coincidem."); return; }
+    if (!f.terms) { toast.error("Aceita os termos e a política de privacidade."); return; }
+    if (mode === "teacher" && (!f.spec.trim() || !f.qual.trim() || f.bio.trim().length < 30)) { toast.error("Preenche especialização, qualificações e uma apresentação (mín. 30 caracteres)."); return; }
     setBusy(true);
     const data: Record<string, string> = {
       account_type: mode, display_name: f.name.trim(), country: f.country.trim(), preferred_language: f.lang,
     };
-    if (mode === "student") { data.french_level = f.level === "Não sei ainda" ? "" : f.level; data.academic_level = f.acad; }
-    else Object.assign(data, { specialization: f.spec.trim(), experience: f.exp.trim(), qualifications: f.qual.trim(), institution: f.inst.trim(), bio: f.bio.trim(), academic_level: "Professor(a)" });
+    if (mode === "student") { data["french_level"] = f.level === "Não sei ainda" ? "" : f.level; data["academic_level"] = f.acad; }
+    else Object.assign(data, { specialization: f.spec.trim(), experience: f.exp.trim(), qualifications: f.qual.trim(), institution: f.inst.trim(), bio: f.bio.trim(), ["academic_level"]: "Professor(a)" });
     const { error } = await supabase.auth.signUp({ email, password: f.pw, options: { emailRedirectTo: window.location.origin, data } });
     setBusy(false);
     if (error) toast.error(/already|registered/i.test(error.message) ? "Este email já tem conta. Entra ou recupera a palavra-passe." : error.message);
