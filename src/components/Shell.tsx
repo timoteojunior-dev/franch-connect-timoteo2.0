@@ -29,7 +29,7 @@ function AccountButton() {
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild><Link to="/painel" className="cursor-pointer"><CircleUserRound className="size-4" />O meu perfil</Link></DropdownMenuItem>
-          <DropdownMenuItem onSelect={(event) => { event.preventDefault(); setLogoutOpen(true); }} className="cursor-pointer text-destructive focus:text-destructive">
+          <DropdownMenuItem onSelect={(event) => { event.preventDefault(); setLogoutOpen(true); }} className="min-h-11 cursor-pointer text-destructive focus:text-destructive">
             <span className="inline-flex items-center gap-2"><LogOut className="size-4" />Terminar sessão</span>
           </DropdownMenuItem>
         </DropdownMenuContent>

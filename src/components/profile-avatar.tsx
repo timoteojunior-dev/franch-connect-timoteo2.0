@@ -242,9 +242,9 @@ export function ProfilePhotoEditor() {
           <h2 className="truncate font-display text-lg font-bold">Fotografia de perfil</h2>
           <p className="mt-1 text-sm text-muted-foreground">{name || "A tua fotografia aparece no teu perfil."}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Button type="button" size="sm" onClick={() => fileInput.current?.click()}><ImagePlus />{photoUrl ? "Alterar fotografia" : "Adicionar fotografia de perfil"}</Button>
-            <Button type="button" size="sm" variant="outline" onClick={() => cameraInput.current?.click()}><Camera />Câmara</Button>
-            {photoUrl && <Button type="button" size="icon" variant="ghost" aria-label="Remover fotografia de perfil" title="Remover fotografia" disabled={busy} onClick={() => void removePhoto()}><Trash2 /></Button>}
+            <Button type="button" size="sm" className="min-h-11" onClick={() => fileInput.current?.click()}><ImagePlus />{photoUrl ? "Alterar fotografia" : "Adicionar fotografia de perfil"}</Button>
+            <Button type="button" size="sm" variant="outline" className="min-h-11" onClick={() => cameraInput.current?.click()}><Camera />Câmara</Button>
+            {photoUrl && <Button type="button" size="icon" variant="ghost" className="size-11" aria-label="Remover fotografia de perfil" title="Remover fotografia" disabled={busy} onClick={() => void removePhoto()}><Trash2 /></Button>}
           </div>
         </div>
       </div>
@@ -266,8 +266,8 @@ export function ProfilePhotoEditor() {
             <input type="range" min="0" max="100" step="1" value={focus} onChange={(event) => setFocus(Number(event.target.value))} aria-label="Ajustar enquadramento vertical" />
           </label>
           <DialogFooter>
-            <Button type="button" variant="outline" disabled={busy} onClick={() => { setOpen(false); setSelected(null); }}>Cancelar</Button>
-            <Button type="button" disabled={busy || !selected} onClick={() => void savePhoto()}><Upload />{busy ? "A guardar…" : "Guardar fotografia"}</Button>
+            <Button type="button" variant="outline" className="min-h-11" disabled={busy} onClick={() => { setOpen(false); setSelected(null); }}>Cancelar</Button>
+            <Button type="button" className="min-h-11" disabled={busy || !selected} onClick={() => void savePhoto()}><Upload />{busy ? "A guardar…" : "Guardar fotografia"}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

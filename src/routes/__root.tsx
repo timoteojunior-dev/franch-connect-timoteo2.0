@@ -120,7 +120,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <ProfilePhotoProvider>
-      <Outlet />
+        <Outlet />
       </ProfilePhotoProvider>
       <Toaster />
     </QueryClientProvider>

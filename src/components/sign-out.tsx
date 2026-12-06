@@ -58,7 +58,7 @@ export function SignOutDialog({ open, onOpenChange }: { open: boolean; onOpenCha
 export function SignOutControl() {
   const [open, setOpen] = useState(false);
   return <>
-    <Button type="button" variant="ghost" className="justify-start text-destructive" onClick={() => setOpen(true)}><LogOut />Terminar sessão</Button>
+    <Button type="button" variant="ghost" className="min-h-11 justify-start text-destructive" onClick={() => setOpen(true)}><LogOut />Terminar sessão</Button>
     <SignOutDialog open={open} onOpenChange={setOpen} />
   </>;
 }
