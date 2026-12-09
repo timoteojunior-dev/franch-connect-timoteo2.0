@@ -16,11 +16,25 @@ const addDays = (iso: string, n: number) =>
 export function gradeCard(card: SrsCard | undefined, correct: boolean): SrsCard {
   const c = card ?? newCard();
   if (!correct) {
-    return { ...c, reps: 0, interval: 0, ease: Math.max(1.3, c.ease - 0.2), lapses: c.lapses + 1, due: todayISO() };
+    return {
+      ...c,
+      reps: 0,
+      interval: 0,
+      ease: Math.max(1.3, c.ease - 0.2),
+      lapses: c.lapses + 1,
+      due: todayISO(),
+    };
   }
   const reps = c.reps + 1;
-  const interval = reps === 1 ? 1 : reps === 2 ? 3 : Math.min(180, Math.round((c.interval || 3) * c.ease));
-  return { ...c, reps, interval, ease: Math.min(2.8, c.ease + 0.05), due: addDays(todayISO(), interval) };
+  const interval =
+    reps === 1 ? 1 : reps === 2 ? 3 : Math.min(180, Math.round((c.interval || 3) * c.ease));
+  return {
+    ...c,
+    reps,
+    interval,
+    ease: Math.min(2.8, c.ease + 0.05),
+    due: addDays(todayISO(), interval),
+  };
 }
 
 export function isDue(card: SrsCard | undefined, today = todayISO()): boolean {
@@ -29,6 +43,10 @@ export function isDue(card: SrsCard | undefined, today = todayISO()): boolean {
 
 // Saved words count as due when they have never been reviewed or their due
 // date has arrived. Used by the review page, dashboard and vocabulary page.
-export function dueSaved(saved: string[], srs: Record<string, SrsCard>, today = todayISO()): string[] {
+export function dueSaved(
+  saved: string[],
+  srs: Record<string, SrsCard>,
+  today = todayISO(),
+): string[] {
   return saved.filter((fr) => !srs[fr] || isDue(srs[fr], today));
 }

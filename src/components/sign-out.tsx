@@ -7,7 +7,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { clearLocalProgress } from "@/lib/progress";
 import { useUser } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 function useSessionSignOut() {
   const navigate = useNavigate();
@@ -35,18 +44,39 @@ function useSessionSignOut() {
   return { busy, signOut };
 }
 
-export function SignOutDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function SignOutDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const { busy, signOut } = useSessionSignOut();
   return (
-    <AlertDialog open={open} onOpenChange={(next) => { if (!busy) onOpenChange(next); }}>
+    <AlertDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!busy) onOpenChange(next);
+      }}
+    >
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Terminar sessão</AlertDialogTitle>
-          <AlertDialogDescription>Tem a certeza de que pretende terminar a sessão?</AlertDialogDescription>
+          <AlertDialogDescription>
+            Tem a certeza de que pretende terminar a sessão?
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={busy}>Cancelar</AlertDialogCancel>
-          <AlertDialogAction disabled={busy} onClick={(event) => { event.preventDefault(); void signOut().then((ok) => { if (ok) onOpenChange(false); }); }}>
+          <AlertDialogAction
+            disabled={busy}
+            onClick={(event) => {
+              event.preventDefault();
+              void signOut().then((ok) => {
+                if (ok) onOpenChange(false);
+              });
+            }}
+          >
             {busy ? "A terminar…" : "Sim, terminar sessão"}
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -57,8 +87,18 @@ export function SignOutDialog({ open, onOpenChange }: { open: boolean; onOpenCha
 
 export function SignOutControl() {
   const [open, setOpen] = useState(false);
-  return <>
-    <Button type="button" variant="ghost" className="min-h-11 justify-start text-destructive" onClick={() => setOpen(true)}><LogOut />Terminar sessão</Button>
-    <SignOutDialog open={open} onOpenChange={setOpen} />
-  </>;
+  return (
+    <>
+      <Button
+        type="button"
+        variant="ghost"
+        className="min-h-11 justify-start text-destructive"
+        onClick={() => setOpen(true)}
+      >
+        <LogOut />
+        Terminar sessão
+      </Button>
+      <SignOutDialog open={open} onOpenChange={setOpen} />
+    </>
+  );
 }

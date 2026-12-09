@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -7,6 +8,7 @@
 >
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
+
 <!-- LOVABLE:END -->
 
 - Use semantic global theme tokens and the shared theme toggle for all visual styling, so light and dark modes remain consistent across every route.
@@ -14,6 +16,7 @@
 - Derive visible content totals from curriculum exports rather than marketing constants so counts remain accurate as lessons change.
 
 ## Advanced development rules (user brief, Oct 2026)
+
 - Preserve finished features; improve incrementally in verifiable stages instead of rewriting working components — protects completed work.
 - Organize all content by CEFR levels (A1–C2); every lesson carries objectives, explanations, examples, practice, correction, feedback and assessment — pedagogical completeness.
 - Never certify an official proficiency level from a simple quiz; the diagnostic test only recommends where to start.

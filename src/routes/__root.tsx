@@ -80,7 +80,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Français+ Moçambique" },
-      { name: "description", content: "Plataforma de aprendizagem de francês para estudantes moçambicanos." },
+      {
+        name: "description",
+        content: "Plataforma de aprendizagem de francês para estudantes moçambicanos.",
+      },
       { property: "og:title", content: "Français+ Moçambique" },
       { property: "og:description", content: "Aprender. Praticar. Preparar. Comunicar. Evoluir." },
       { property: "og:type", content: "website" },
@@ -89,7 +92,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap",
+      },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],

@@ -15,7 +15,12 @@ export function useRoles() {
 
   useEffect(() => {
     if (!ready) return;
-    if (!user) { setRoles([]); setTeacherStatus(null); setLoaded(true); return; }
+    if (!user) {
+      setRoles([]);
+      setTeacherStatus(null);
+      setLoaded(true);
+      return;
+    }
     let alive = true;
     (async () => {
       const [r, a] = await Promise.all([
@@ -27,8 +32,16 @@ export function useRoles() {
       setTeacherStatus((a.data?.status as TeacherStatus) ?? null);
       setLoaded(true);
     })();
-    return () => { alive = false; };
+    return () => {
+      alive = false;
+    };
   }, [user, ready]);
 
-  return { roles, teacherStatus, loaded, isAdmin: roles.includes("admin"), isTeacher: roles.includes("teacher") };
+  return {
+    roles,
+    teacherStatus,
+    loaded,
+    isAdmin: roles.includes("admin"),
+    isTeacher: roles.includes("teacher"),
+  };
 }

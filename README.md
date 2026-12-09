@@ -1825,22 +1825,14 @@ Criar uma plataforma que um estudante moçambicano possa abrir e pensar:
 
 A plataforma deve unir:
 
-🇲🇿 contexto moçambicano
-+
-🇫🇷 aprendizagem do francês
-+
-🎓 educação secundária e superior
-+
-📝 preparação para exames
-+
-📚 recursos educacionais
-+
-🧠 aprendizagem personalizada
-+
-🤖 inteligência artificial
-+
-📈 acompanhamento de progresso
-+
+🇲🇿 contexto moçambicano +
+🇫🇷 aprendizagem do francês +
+🎓 educação secundária e superior +
+📝 preparação para exames +
+📚 recursos educacionais +
+🧠 aprendizagem personalizada +
+🤖 inteligência artificial +
+📈 acompanhamento de progresso +
 🎯 preparação para objetivos acadêmicos e profissionais.
 
 O resultado deve ser uma experiência digital única, moderna, intuitiva, inclusiva e escalável.

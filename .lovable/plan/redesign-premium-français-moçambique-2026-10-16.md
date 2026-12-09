@@ -7,6 +7,7 @@ Elevar a experiência visual e interativa da plataforma ao nível de produtos co
 ## O que muda agora
 
 ### 1. Design system premium (styles.css)
+
 - Glassmorphism utilities (glass cards with backdrop-blur)
 - Soft shadow tokens (elevated, floating)
 - Smooth transitions and hover micro-interactions on all cards
@@ -14,18 +15,21 @@ Elevar a experiência visual e interativa da plataforma ao nível de produtos co
 - Better typography scale
 
 ### 2. Shell / Navbar inteligente
+
 - Sticky header with backdrop-blur on scroll
 - Active route indicator with animated underline
 - Mobile bottom nav with active dot indicator
 - Subtle entrance animation on page load
 
 ### 3. Home page premium
+
 - Animated hero text (fade-in staggered)
 - Shortcut cards with hover lift + glow effect
 - Counters section (alunos, exercícios, palavras) with animated numbers
 - Smoother visual hierarchy
 
 ### 4. Dashboard (Painel) melhorado
+
 - Glassmorphism stat cards
 - Circular progress ring for XP/level
 - Mission cards with check animation
@@ -33,6 +37,7 @@ Elevar a experiência visual e interativa da plataforma ao nível de produtos co
 - Better grid layout
 
 ### 5. Páginas de conteúdo polidas
+
 - Percurso (aprender): lesson cards with progress dots, connected path visual
 - Gramática: topic cards with level color coding
 - Vocabulário: card flip micro-interaction on hover
@@ -40,6 +45,7 @@ Elevar a experiência visual e interativa da plataforma ao nível de produtos co
 - Exames: resource cards with category badges
 
 ### 6. Novas secções "Em breve" na home e nav
+
 - Professeur IA (chatbot placeholder)
 - Culture française (gastronomia, cinema, música)
 - Communauté (fórum, ranking)
@@ -48,6 +54,7 @@ Elevar a experiência visual e interativa da plataforma ao nível de produtos co
 - Área Premium
 
 ### 7. Auth page polish
+
 - Subtle floating shapes animation
 - Input focus glow effects
 

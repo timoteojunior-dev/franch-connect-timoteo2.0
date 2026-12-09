@@ -23,13 +23,25 @@ export type Progress = {
 const KEY = "fplus-progress-v1";
 const today = () => new Date().toISOString().slice(0, 10);
 const empty: Progress = {
-  level: null, xp: 0, completedLessons: [], savedWords: [], srs: {}, mission: {},
-  missionDate: today(), streak: 0, lastStudy: "", answered: 0, correct: 0,
+  level: null,
+  xp: 0,
+  completedLessons: [],
+  savedWords: [],
+  srs: {},
+  mission: {},
+  missionDate: today(),
+  streak: 0,
+  lastStudy: "",
+  answered: 0,
+  correct: 0,
 };
 
 function normalize(raw: Partial<Progress>): Progress {
   const p = { ...empty, ...raw } as Progress;
-  if (p.missionDate !== today()) { p.mission = {}; p.missionDate = today(); }
+  if (p.missionDate !== today()) {
+    p.mission = {};
+    p.missionDate = today();
+  }
   return p;
 }
 function read(userId: string | null): Progress {
@@ -45,7 +57,9 @@ function read(userId: string | null): Progress {
       }
     }
     return normalize({});
-  } catch { return { ...empty }; }
+  } catch {
+    return { ...empty };
+  }
 }
 function mergeSrs(a: Progress["srs"], b: Progress["srs"]): Progress["srs"] {
   const out: Progress["srs"] = { ...a };
@@ -76,7 +90,11 @@ function merge(a: Progress, b: Progress): Progress {
 }
 
 async function pushCloud(userId: string, p: Progress) {
-  await supabase.from("user_progress").upsert({ user_id: userId, data: p as unknown as NonNullable<Json>, updated_at: new Date().toISOString() });
+  await supabase.from("user_progress").upsert({
+    user_id: userId,
+    data: p as unknown as NonNullable<Json>,
+    updated_at: new Date().toISOString(),
+  });
 }
 
 export function useProgress() {
@@ -87,19 +105,25 @@ export function useProgress() {
   const syncVersion = useRef(0);
 
   useEffect(() => {
-    setP(read(null)); setReady(true);
+    setP(read(null));
+    setReady(true);
     const sync = async (uid: string | null) => {
       userRef.current = uid;
       const version = ++syncVersion.current;
       setP(read(uid));
       setSynced(false);
       if (!uid) return;
-      const { data, error } = await supabase.from("user_progress").select("data").eq("user_id", uid).maybeSingle();
+      const { data, error } = await supabase
+        .from("user_progress")
+        .select("data")
+        .eq("user_id", uid)
+        .maybeSingle();
       if (version !== syncVersion.current) return;
       if (error) return;
       const merged = merge(read(uid), normalize((data?.data as Partial<Progress>) ?? {}));
       localStorage.setItem(progressStorageKey(uid), JSON.stringify(merged));
-      setP(merged); setSynced(true);
+      setP(merged);
+      setSynced(true);
       await pushCloud(uid, merged);
     };
     supabase.auth.getSession().then(({ data }) => sync(data.session?.user.id ?? null));
@@ -125,14 +149,44 @@ export function useProgress() {
   };
 
   return {
-    p, ready, synced,
+    p,
+    ready,
+    synced,
     setLevel: (level: LevelId) => update((x) => ({ ...x, level })),
     addXp: (n: number) => update((x) => touch({ ...x, xp: x.xp + n })),
-    recordAnswer: (ok: boolean) => update((x) => ({ ...x, answered: x.answered + 1, correct: x.correct + (ok ? 1 : 0) })),
-    completeLesson: (slug: string) => update((x) => x.completedLessons.includes(slug) ? x : touch({ ...x, completedLessons: [...x.completedLessons, slug], xp: x.xp + 30 })),
-    toggleWord: (w: string) => update((x) => ({ ...x, savedWords: x.savedWords.includes(w) ? x.savedWords.filter((v) => v !== w) : [...x.savedWords, w] })),
-    reviewWord: (w: string, ok: boolean) => update((x) => touch({ ...x, srs: { ...x.srs, [w]: gradeCard(x.srs[w], ok) }, answered: x.answered + 1, correct: x.correct + (ok ? 1 : 0), xp: x.xp + (ok ? 5 : 0) })),
-    toggleMission: (k: string) => update((x) => touch({ ...x, mission: { ...x.mission, [k]: !x.mission[k] }, xp: x.xp + (x.mission[k] ? -10 : 10) })),
+    recordAnswer: (ok: boolean) =>
+      update((x) => ({ ...x, answered: x.answered + 1, correct: x.correct + (ok ? 1 : 0) })),
+    completeLesson: (slug: string) =>
+      update((x) =>
+        x.completedLessons.includes(slug)
+          ? x
+          : touch({ ...x, completedLessons: [...x.completedLessons, slug], xp: x.xp + 30 }),
+      ),
+    toggleWord: (w: string) =>
+      update((x) => ({
+        ...x,
+        savedWords: x.savedWords.includes(w)
+          ? x.savedWords.filter((v) => v !== w)
+          : [...x.savedWords, w],
+      })),
+    reviewWord: (w: string, ok: boolean) =>
+      update((x) =>
+        touch({
+          ...x,
+          srs: { ...x.srs, [w]: gradeCard(x.srs[w], ok) },
+          answered: x.answered + 1,
+          correct: x.correct + (ok ? 1 : 0),
+          xp: x.xp + (ok ? 5 : 0),
+        }),
+      ),
+    toggleMission: (k: string) =>
+      update((x) =>
+        touch({
+          ...x,
+          mission: { ...x.mission, [k]: !x.mission[k] },
+          xp: x.xp + (x.mission[k] ? -10 : 10),
+        }),
+      ),
     reset: () => update(() => ({ ...empty })),
   };
 }

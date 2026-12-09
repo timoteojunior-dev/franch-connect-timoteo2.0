@@ -14,9 +14,12 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
   useEffect(() => {
     const saved = window.localStorage.getItem("fplus-theme");
-    const initial = saved === "dark" || saved === "light"
-      ? saved
-      : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    const initial =
+      saved === "dark" || saved === "light"
+        ? saved
+        : window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
     setTheme(initial);
     applyTheme(initial);
   }, []);
@@ -29,8 +32,15 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   }
 
   return (
-    <Button type="button" variant="ghost" size="icon" onClick={toggle} className={className}
-      aria-label={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"} title={theme === "dark" ? "Modo claro" : "Modo escuro"}>
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      onClick={toggle}
+      className={className}
+      aria-label={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"}
+      title={theme === "dark" ? "Modo claro" : "Modo escuro"}
+    >
       {theme === "dark" ? <Sun /> : <Moon />}
     </Button>
   );

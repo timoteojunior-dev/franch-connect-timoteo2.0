@@ -3,8 +3,12 @@
   z-index: -1;
   inset: 0;
   overflow: hidden;
-  background:
-    linear-gradient(126deg, color-mix(in oklab, var(--primary) 10%, var(--background)) 0%, var(--background) 48%, color-mix(in oklab, var(--sun) 8%, var(--background)) 100%);
+  background: linear-gradient(
+    126deg,
+    color-mix(in oklab, var(--primary) 10%, var(--background)) 0%,
+    var(--background) 48%,
+    color-mix(in oklab, var(--sun) 8%, var(--background)) 100%
+  );
   color: color-mix(in oklab, var(--primary) 62%, var(--foreground));
   pointer-events: none;
 }
@@ -19,12 +23,20 @@
 .fc-auth-background::before {
   background:
     linear-gradient(135deg, color-mix(in oklab, var(--primary) 9%, transparent), transparent 34%),
-    linear-gradient(315deg, color-mix(in oklab, var(--terracotta) 7%, transparent), transparent 30%),
+    linear-gradient(
+      315deg,
+      color-mix(in oklab, var(--terracotta) 7%, transparent),
+      transparent 30%
+    ),
     linear-gradient(0deg, color-mix(in oklab, var(--primary) 6%, transparent), transparent 24%);
 }
 
 .fc-auth-background::after {
-  background: radial-gradient(ellipse at center, transparent 45%, color-mix(in oklab, var(--foreground) 7%, transparent) 100%);
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    color-mix(in oklab, var(--foreground) 7%, transparent) 100%
+  );
 }
 
 .fc-auth-french-words {
@@ -53,23 +65,100 @@
   animation-duration: 27s;
 }
 
-.word-1 { top: 10%; left: 8%; animation-duration: 20s; }
-.word-2 { top: 19%; right: 9%; animation-duration: 24s; animation-delay: -8s; }
-.word-3 { top: 35%; left: 4%; animation-duration: 26s; animation-delay: -13s; }
-.word-4 { top: 45%; right: 5%; animation-duration: 22s; animation-delay: -4s; }
-.word-5 { top: 66%; left: 8%; animation-duration: 28s; animation-delay: -10s; }
-.word-6 { top: 76%; right: 12%; animation-duration: 21s; animation-delay: -6s; }
-.word-7 { top: 87%; left: 28%; animation-duration: 25s; animation-delay: -15s; }
-.word-8 { top: 12%; left: 31%; animation-duration: 27s; animation-delay: -18s; }
-.word-9 { top: 59%; right: 22%; animation-duration: 24s; animation-delay: -12s; }
-.word-10 { top: 29%; left: 14%; animation-duration: 30s; animation-delay: -9s; }
-.letter-1 { top: 8%; right: 29%; animation-delay: -3s; }
-.letter-2 { top: 53%; left: 8%; animation-delay: -17s; }
-.letter-3 { top: 41%; right: 13%; animation-delay: -6s; }
-.letter-4 { top: 72%; left: 26%; animation-delay: -10s; }
-.letter-5 { top: 22%; right: 24%; animation-delay: -21s; }
-.letter-6 { top: 83%; right: 34%; animation-delay: -12s; }
-.letter-7 { top: 32%; left: 39%; animation-delay: -7s; }
+.word-1 {
+  top: 10%;
+  left: 8%;
+  animation-duration: 20s;
+}
+.word-2 {
+  top: 19%;
+  right: 9%;
+  animation-duration: 24s;
+  animation-delay: -8s;
+}
+.word-3 {
+  top: 35%;
+  left: 4%;
+  animation-duration: 26s;
+  animation-delay: -13s;
+}
+.word-4 {
+  top: 45%;
+  right: 5%;
+  animation-duration: 22s;
+  animation-delay: -4s;
+}
+.word-5 {
+  top: 66%;
+  left: 8%;
+  animation-duration: 28s;
+  animation-delay: -10s;
+}
+.word-6 {
+  top: 76%;
+  right: 12%;
+  animation-duration: 21s;
+  animation-delay: -6s;
+}
+.word-7 {
+  top: 87%;
+  left: 28%;
+  animation-duration: 25s;
+  animation-delay: -15s;
+}
+.word-8 {
+  top: 12%;
+  left: 31%;
+  animation-duration: 27s;
+  animation-delay: -18s;
+}
+.word-9 {
+  top: 59%;
+  right: 22%;
+  animation-duration: 24s;
+  animation-delay: -12s;
+}
+.word-10 {
+  top: 29%;
+  left: 14%;
+  animation-duration: 30s;
+  animation-delay: -9s;
+}
+.letter-1 {
+  top: 8%;
+  right: 29%;
+  animation-delay: -3s;
+}
+.letter-2 {
+  top: 53%;
+  left: 8%;
+  animation-delay: -17s;
+}
+.letter-3 {
+  top: 41%;
+  right: 13%;
+  animation-delay: -6s;
+}
+.letter-4 {
+  top: 72%;
+  left: 26%;
+  animation-delay: -10s;
+}
+.letter-5 {
+  top: 22%;
+  right: 24%;
+  animation-delay: -21s;
+}
+.letter-6 {
+  top: 83%;
+  right: 34%;
+  animation-delay: -12s;
+}
+.letter-7 {
+  top: 32%;
+  left: 39%;
+  animation-delay: -7s;
+}
 
 .fc-auth-bubble {
   position: absolute;
@@ -89,8 +178,15 @@
   animation: fc-auth-word-drift 19s ease-in-out infinite alternate;
 }
 
-.bubble-one { top: 28%; right: 12%; }
-.bubble-two { bottom: 17%; left: 14%; animation-delay: -8s; }
+.bubble-one {
+  top: 28%;
+  right: 12%;
+}
+.bubble-two {
+  bottom: 17%;
+  left: 14%;
+  animation-delay: -8s;
+}
 
 .fc-auth-paris {
   position: absolute;
@@ -105,8 +201,12 @@
 }
 
 @keyframes fc-auth-word-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, -12px, 0); }
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -12px, 0);
+  }
 }
 
 .fc-auth-page {
@@ -166,7 +266,9 @@
   padding: clamp(24px, 4vw, 48px);
   background: var(--card);
   overscroll-behavior: contain;
-  transition: left var(--fc-auth-duration) ease-in-out, opacity 0.6s ease;
+  transition:
+    left var(--fc-auth-duration) ease-in-out,
+    opacity 0.6s ease;
 }
 
 .fc-auth-card--register .fc-auth-form-panel {
@@ -182,13 +284,18 @@
 .fc-auth-card[data-phase="cover"] .fc-auth-form-panel {
   visibility: hidden;
   opacity: 0;
-  transition: left var(--fc-auth-duration) ease-in-out, opacity 0.6s ease 0.6s, visibility 0s linear 1.2s;
+  transition:
+    left var(--fc-auth-duration) ease-in-out,
+    opacity 0.6s ease 0.6s,
+    visibility 0s linear 1.2s;
 }
 
 .fc-auth-card[data-phase="reveal"] .fc-auth-form-panel {
   visibility: visible;
   opacity: 1;
-  transition: left var(--fc-auth-duration) ease-in-out, opacity 0.6s ease;
+  transition:
+    left var(--fc-auth-duration) ease-in-out,
+    opacity 0.6s ease;
 }
 
 .fc-auth-panel-copy {
@@ -218,7 +325,10 @@
   max-width: 340px;
   flex-direction: column;
   align-items: center;
-  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0s linear 0.6s;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    visibility 0s linear 0.6s;
 }
 
 .fc-auth-panel-copy--register .fc-auth-panel-message {
@@ -227,21 +337,27 @@
   opacity: 0;
 }
 
-.fc-auth-card--register:not([data-phase="cover"]) .fc-auth-panel-copy--login .fc-auth-panel-message {
+.fc-auth-card--register:not([data-phase="cover"])
+  .fc-auth-panel-copy--login
+  .fc-auth-panel-message {
   visibility: hidden;
   transform: translateX(-24px);
   opacity: 0;
   transition-delay: 0s;
 }
 
-.fc-auth-card--register:not([data-phase="cover"]) .fc-auth-panel-copy--register .fc-auth-panel-message {
+.fc-auth-card--register:not([data-phase="cover"])
+  .fc-auth-panel-copy--register
+  .fc-auth-panel-message {
   visibility: visible;
   transform: translateX(0);
   opacity: 1;
   transition-delay: 0s;
 }
 
-.fc-auth-card--login:not([data-phase="cover"]) .fc-auth-panel-copy--register .fc-auth-panel-message {
+.fc-auth-card--login:not([data-phase="cover"])
+  .fc-auth-panel-copy--register
+  .fc-auth-panel-message {
   visibility: hidden;
   transform: translateX(24px);
   opacity: 0;
@@ -293,7 +409,10 @@
   color: var(--primary-foreground) !important;
   font-family: "Poppins", sans-serif;
   font-weight: 600;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease !important;
 }
 
 .fc-auth-panel-button:hover {
@@ -417,7 +536,9 @@
     width: 100%;
     height: 70%;
     padding: 22px 20px;
-    transition: top var(--fc-auth-duration) ease-in-out, opacity 0.6s ease;
+    transition:
+      top var(--fc-auth-duration) ease-in-out,
+      opacity 0.6s ease;
   }
 
   .fc-auth-card--register .fc-auth-form-panel {
@@ -426,11 +547,16 @@
   }
 
   .fc-auth-card[data-phase="cover"] .fc-auth-form-panel {
-    transition: top var(--fc-auth-duration) ease-in-out, opacity 0.6s ease 0.6s, visibility 0s linear 1.2s;
+    transition:
+      top var(--fc-auth-duration) ease-in-out,
+      opacity 0.6s ease 0.6s,
+      visibility 0s linear 1.2s;
   }
 
   .fc-auth-card[data-phase="reveal"] .fc-auth-form-panel {
-    transition: top var(--fc-auth-duration) ease-in-out, opacity 0.6s ease;
+    transition:
+      top var(--fc-auth-duration) ease-in-out,
+      opacity 0.6s ease;
   }
 
   .fc-auth-panel-copy,
@@ -524,10 +650,17 @@
   }
 
   .fc-auth-card[data-phase="cover"] .fc-auth-form-panel {
-    transition: left 0.3s ease-in-out, top 0.3s ease-in-out, opacity 0.15s ease 0.15s, visibility 0s linear 0.3s;
+    transition:
+      left 0.3s ease-in-out,
+      top 0.3s ease-in-out,
+      opacity 0.15s ease 0.15s,
+      visibility 0s linear 0.3s;
   }
 
   .fc-auth-card[data-phase="reveal"] .fc-auth-form-panel {
-    transition: left 0.3s ease-in-out, top 0.3s ease-in-out, opacity 0.15s ease;
+    transition:
+      left 0.3s ease-in-out,
+      top 0.3s ease-in-out,
+      opacity 0.15s ease;
   }
 }
