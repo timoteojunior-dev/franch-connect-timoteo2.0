@@ -1,3 +1,4 @@
+<!-- Teste de sincronização GitHub -->
 # Francês Conecta
 
 Claro. Abaixo está um prompt mestre, pensado para usar com uma IA de programação/desenvolvimento web. Ele já incorpora a visão completa que definimos, mas organiza tudo de forma técnica para que a IA não entregue apenas uma landing page bonita, e sim uma plataforma educacional funcional, escalável e profissional.
