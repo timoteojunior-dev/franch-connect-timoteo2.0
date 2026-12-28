@@ -2,11 +2,16 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   Eye,
   EyeOff,
-  Globe2,
   GraduationCap,
   Presentation,
   MailCheck,
   ArrowLeft,
+  BookOpen,
+  BriefcaseBusiness,
+  Building2,
+  Handshake,
+  Network,
+  Users,
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -41,6 +46,15 @@ type Mode = "in" | "choose" | "student" | "teacher" | "forgot";
 const FR_LEVELS = ["Não sei ainda", "A1", "A2", "B1", "B2", "C1", "C2"];
 const LANGS = ["Português", "Français", "English"];
 const input = "mt-1.5 w-full rounded-md border border-input bg-background px-3 py-3 font-normal";
+
+const ecosystemItems = [
+  { label: "Francês", icon: BookOpen },
+  { label: "Universidades", icon: Building2 },
+  { label: "Professores", icon: Users },
+  { label: "Instituições", icon: Network },
+  { label: "Oportunidades", icon: BriefcaseBusiness },
+  { label: "Recursos", icon: Handshake },
+];
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -199,29 +213,134 @@ function AuthPage() {
     <main className="min-h-screen bg-background p-4 sm:p-6">
       <ThemeToggle className="fixed right-5 top-5 z-20 bg-card" />
       <section className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-5xl overflow-hidden rounded-lg border border-border bg-card shadow-2xl shadow-foreground/10">
-        <aside className="relative hidden w-[42%] flex-col overflow-hidden bg-primary p-10 text-primary-foreground md:flex lg:p-12">
-          <div className="absolute inset-x-0 top-0 h-1 mosaic-band-animated" />
+        <aside
+          aria-label="Ecossistema French Connect"
+          className="relative hidden w-[42%] flex-col overflow-hidden bg-[#082c88] p-8 text-white md:flex lg:p-10"
+        >
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#f7c928] via-white to-[#e5484d]" />
+          <div className="absolute -right-24 -top-28 size-72 rounded-full bg-[#f7c928]/20 blur-3xl" />
+          <div className="absolute -bottom-32 -left-24 size-80 rounded-full bg-[#1c6de8]/40 blur-3xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_48%,rgba(62,157,255,0.25),transparent_34%),linear-gradient(145deg,rgba(9,50,153,0.96),rgba(4,28,91,0.98))]" />
+
           <div className="relative z-10 flex items-center gap-3">
-            <span className="grid size-11 place-items-center rounded-md bg-primary-foreground font-bold text-primary">
-              F+
+            <span className="grid size-11 place-items-center rounded-xl border border-white/30 bg-white font-display text-sm font-bold text-[#082c88] shadow-lg shadow-black/10">
+              FC
             </span>
-            <span className="text-2xl font-bold">
-              Français+ <span className="font-normal opacity-80">Moçambique</span>
+            <span className="font-display text-xl font-bold tracking-tight">
+              French <span className="font-normal text-white/70">Connect</span>
             </span>
           </div>
-          <div className="relative z-10 my-auto animate-slide-up">
-            <Globe2 className="mb-6 size-9 text-sun" />
-            <h1 className="max-w-[12ch] font-display text-5xl font-bold leading-[1.08]">
-              Apprenez le français. <span className="text-sun">Découvrez le monde.</span>
+
+          <div className="relative z-10 mt-10 animate-slide-up lg:mt-12">
+            <div className="mb-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f7c928]">
+              <Network className="size-4" />
+              Um ecossistema em movimento
+            </div>
+            <h1 className="max-w-[10ch] font-display text-4xl font-bold leading-[1.02] tracking-tight lg:text-5xl">
+              Bienvenue dans l&apos;
+              <span className="text-[#f7c928]">écosystème</span> francophone
             </h1>
-            <p className="mt-6 max-w-sm text-lg text-primary-foreground/75">
-              Aprende, pratica e ensina francês numa plataforma pensada para Moçambique.
+            <p className="mt-5 max-w-[30rem] text-sm leading-6 text-white/78 lg:text-[15px]">
+              Conectamos estudantes, professores, universidades, instituições e oportunidades
+              através da educação e da tecnologia.
             </p>
           </div>
-          <div className="relative z-10 grid grid-cols-3 gap-2">
-            <div className="h-2 rounded-full bg-primary-foreground/40" />
-            <div className="h-2 rounded-full bg-primary-foreground" />
-            <div className="h-2 rounded-full bg-terracotta" />
+
+          <div
+            role="img"
+            aria-label="Rede de conexões entre Maputo, Paris, Bruxelles, Genève, Montréal, Dakar e Abidjan"
+            className="relative z-10 mx-auto mt-4 min-h-[150px] w-full max-w-[380px] flex-1 lg:mt-6 lg:min-h-[175px]"
+          >
+            <svg
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full overflow-visible"
+              viewBox="0 0 420 230"
+              fill="none"
+            >
+              <g stroke="#74c7ff" strokeDasharray="4 8" strokeLinecap="round" opacity="0.54">
+                <path d="M207 116C165 76 116 48 65 43" />
+                <path d="M207 116C235 72 274 42 337 38" />
+                <path d="M207 116C270 105 328 99 374 111" />
+                <path d="M207 116C250 150 302 172 342 189" />
+                <path d="M207 116C159 153 113 179 65 190" />
+                <path d="M207 116C178 126 139 131 99 124" />
+                <path d="M65 43C168 16 273 10 337 38" opacity="0.42" />
+                <path d="M99 124C184 197 268 210 342 189" opacity="0.42" />
+              </g>
+              <g fill="#d9f2ff">
+                <circle cx="207" cy="116" r="5" />
+                <circle cx="65" cy="43" r="3" />
+                <circle cx="337" cy="38" r="3" />
+                <circle cx="374" cy="111" r="3" />
+                <circle cx="342" cy="189" r="3" />
+                <circle cx="65" cy="190" r="3" />
+                <circle cx="99" cy="124" r="3" />
+              </g>
+              <g stroke="#f7c928" strokeWidth="1.5" opacity="0.9">
+                <circle cx="207" cy="116" r="18" />
+                <circle cx="207" cy="116" r="28" opacity="0.25" />
+              </g>
+              <g fill="#fff" fontFamily="Outfit, sans-serif" fontSize="10" fontWeight="600">
+                <text x="184" y="121">
+                  MAPUTO
+                </text>
+                <text x="39" y="31" fill="#b9ddff">
+                  PARIS
+                </text>
+                <text x="327" y="25" fill="#b9ddff">
+                  BRUXELLES
+                </text>
+                <text x="374" y="103" fill="#b9ddff">
+                  GENÈVE
+                </text>
+                <text x="345" y="207" fill="#b9ddff">
+                  MONTRÉAL
+                </text>
+                <text x="35" y="208" fill="#b9ddff">
+                  DAKAR
+                </text>
+                <text x="68" y="119" fill="#b9ddff">
+                  ABIDJAN
+                </text>
+              </g>
+            </svg>
+            <div className="absolute left-1/2 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#f7c928]/80 bg-[#0d4ab8]/90 text-[9px] font-bold tracking-[0.12em] text-white shadow-[0_0_24px_rgba(116,199,255,0.55)]">
+              FC
+            </div>
+          </div>
+
+          <div className="relative z-20 mt-2 animate-float rounded-2xl border border-white/50 bg-white/95 p-3.5 text-[#09245f] shadow-2xl shadow-black/20 backdrop-blur-md lg:p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#1450b8]">
+                O ecossistema
+              </span>
+              <span className="flex items-center gap-1.5 text-[10px] font-medium text-[#52709b]">
+                <span className="size-1.5 rounded-full bg-[#42b883]" />
+                conectado
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-x-2 gap-y-3">
+              {ecosystemItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div className="flex min-w-0 items-center gap-1.5" key={item.label}>
+                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#e8f1ff] text-[#1450b8]">
+                      <Icon className="size-3.5" strokeWidth={2.2} />
+                    </span>
+                    <span className="truncate text-[10px] font-semibold leading-tight">
+                      {item.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-auto flex items-end justify-between gap-4 pt-5">
+            <p className="font-display text-sm font-medium italic text-white/90">
+              Né au Mozambique <span className="text-[#f7c928]">·</span> Ouvert au monde
+            </p>
+            <span className="hidden h-1.5 w-12 rounded-full bg-[#e5484d] lg:block" />
           </div>
         </aside>
         <div className="flex w-full items-start overflow-y-auto p-6 sm:p-10 md:w-[58%] lg:p-14">
