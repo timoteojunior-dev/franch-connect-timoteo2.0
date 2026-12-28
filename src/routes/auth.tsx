@@ -257,7 +257,13 @@ function AuthPage() {
               viewBox="0 0 420 230"
               fill="none"
             >
-              <g stroke="#74c7ff" strokeDasharray="4 8" strokeLinecap="round" opacity="0.54">
+              <g
+                className="motion-safe:animate-pulse"
+                stroke="#74c7ff"
+                strokeDasharray="4 8"
+                strokeLinecap="round"
+                opacity="0.54"
+              >
                 <path d="M207 116C165 76 116 48 65 43" />
                 <path d="M207 116C235 72 274 42 337 38" />
                 <path d="M207 116C270 105 328 99 374 111" />
@@ -267,7 +273,7 @@ function AuthPage() {
                 <path d="M65 43C168 16 273 10 337 38" opacity="0.42" />
                 <path d="M99 124C184 197 268 210 342 189" opacity="0.42" />
               </g>
-              <g fill="#d9f2ff">
+              <g className="motion-safe:animate-pulse" fill="#d9f2ff">
                 <circle cx="207" cy="116" r="5" />
                 <circle cx="65" cy="43" r="3" />
                 <circle cx="337" cy="38" r="3" />
@@ -281,7 +287,7 @@ function AuthPage() {
                 <circle cx="207" cy="116" r="28" opacity="0.25" />
               </g>
               <g fill="#fff" fontFamily="Outfit, sans-serif" fontSize="10" fontWeight="600">
-                <text x="184" y="121">
+                <text x="207" y="153" textAnchor="middle">
                   MAPUTO
                 </text>
                 <text x="39" y="31" fill="#b9ddff">
@@ -310,11 +316,16 @@ function AuthPage() {
           </div>
 
           <div className="relative z-20 mt-2 animate-float rounded-2xl border border-white/50 bg-white/95 p-3.5 text-[#09245f] shadow-2xl shadow-black/20 backdrop-blur-md lg:p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#1450b8]">
-                O ecossistema
-              </span>
-              <span className="flex items-center gap-1.5 text-[10px] font-medium text-[#52709b]">
+            <div className="mb-3 flex items-start justify-between gap-3">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#1450b8]">
+                  Ecossistema
+                </span>
+                <p className="mt-1 text-[9px] font-medium text-[#52709b]">
+                  Educação · cooperação · oportunidades
+                </p>
+              </div>
+              <span className="flex items-center gap-1.5 pt-0.5 text-[10px] font-medium text-[#52709b]">
                 <span className="size-1.5 rounded-full bg-[#42b883]" />
                 conectado
               </span>
